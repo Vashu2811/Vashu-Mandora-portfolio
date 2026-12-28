@@ -1,11 +1,12 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useState, useEffect, useCallback, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import { useParams, useRouter } from "next/navigation";
-import { projects, Project } from "@/lib/data";
+import { OWNERSHIP, projects, Project } from "@/lib/data";
+import OwnershipBadge from "@/components/OwnershipBadge";
 import Image from "next/image";
 import { ArrowUpRight, Cpu, Activity } from "lucide-react";
 import { GlassButton } from "@/components/ui/glass-button";
@@ -55,7 +56,6 @@ export default function ProjectDetail() {
         <GlassButton onClick={() => router.push("/work")}>
           <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[-5] flex items-center justify-center overflow-hidden">
                                                             <Strands
-                                                              colors={["#F97316", "#7C3AED", "#06B6D4"]}
                                                               count={5}
                                                               speed={0.5}
                                                               amplitude={0.9}
@@ -95,7 +95,7 @@ export default function ProjectDetail() {
                 </span>
                 </GlassButton>
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight flex items-center justify-center gap-2">
-                  <ArrowUpRight className="w-6 h-6 rotate-45 #e82432" />
+                  <ArrowUpRight className="w-6 h-6 rotate-45 text-[var(--brand-accent)]" />
                   {project.title}
                 </h1>
               </div>
@@ -159,13 +159,15 @@ function ProjectDetailsContent({
     const items: { id: string; raw?: string; label: string }[] = [
       { id: "about-the-project", label: "About the Project" },
       ...getHeadingsFromMarkdown(project.longDescription),
-      { id: "technologies", label: "Technologies" },
     ];
-    if (project.liveLink) {
-      items.push({ id: "live-preview", label: "Live Preview" });
+    if (project.technologies.length > 0) {
+      items.push({ id: "technologies", label: "Technologies" });
+    }
+    if (project.liveLink || project.designLink) {
+      items.push({ id: "live-preview", label: project.liveLink ? "Live Preview" : "Design File" });
     }
     return items;
-  }, [project.longDescription, project.liveLink]);
+  }, [project.longDescription, project.liveLink, project.designLink, project.technologies.length]);
 
   const [activeHeadingIndex, setActiveHeadingIndex] = useState<number | null>(0);
   const activeRef = useRef<number | null>(0);
@@ -224,7 +226,7 @@ function ProjectDetailsContent({
           <div className="lg:col-span-3 hidden lg:block sticky top-[1rem] self-start bg-transparent dark:bg-transparent">
             <LineSidebar
               items={headings.map((h) => h.label)}
-              accentColor="#e82432"
+              accentColor="#EFBE8A"
               textColor="#94A3B8"
               markerColor="#94A3B8"
               showIndex={true}
@@ -249,15 +251,16 @@ function ProjectDetailsContent({
         <div className={`${headings.length > 0 ? "lg:col-span-9" : "lg:col-span-12"} w-full`}>
           <div className="bg-[#f9f9f7] dark:bg-[#14140f] backdrop-blur-xl rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl border-[3px] border-[#e2e1d9] dark:border-[#786f62]">
             {/* Header Tag */}
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
               <span className="bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider">
                 {project.category}
               </span>
+              <OwnershipBadge ownership={project.ownership} />
             </div>
 
             {/* Title Header */}
             <h1 className="flex items-center gap-3 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-8">
-              <span className="rotate-45 inline-block #e82432">
+              <span className="rotate-45 inline-block text-[var(--brand-accent)]">
                 <ArrowUpRight className="w-8 h-8 md:w-12 md:h-12" />
               </span>
               {project.title}
@@ -266,16 +269,21 @@ function ProjectDetailsContent({
             {/* About Section */}
             <div className="space-y-6">
               <h2 id="about-the-project" className="scroll-mt-32 flex items-center gap-3 text-xl md:text-2xl font-bold font-outfit text-gray-900 dark:text-white border-b border-gray-200 dark:border-neutral-800 pb-4">
-                <Activity className="w-6 h-6 md:w-8 md:h-8 #e82432" />
+                <Activity className="w-6 h-6 md:w-8 md:h-8 text-[var(--brand-accent)]" />
                 About the Project
               </h2>
+
+              {/* Whether this is my own project or a client project I contributed to */}
+              <p className="ownership-note" data-ownership={project.ownership}>
+                {OWNERSHIP[project.ownership].note}
+              </p>
 
               {/* Quick Nav for Mobile Only (Inside Card) */}
               {headings.length > 0 && (
                 <div className="lg:hidden p-4 rounded-2xl bg-gray-100/80 dark:bg-neutral-800/40 border border-gray-200/60 dark:border-neutral-700/50 mb-6">
                   <LineSidebar
                     items={headings.map((h) => h.label)}
-                    accentColor="#06B6D4"
+                    accentColor="#EFBE8A"
                     textColor="#94A3B8"
                     markerColor="#475569"
                     showIndex={true}
@@ -335,7 +343,7 @@ function ProjectDetailsContent({
                       return (
                         <h4
                           id={id}
-                          className="scroll-mt-32 text-lg md:text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4 flex items-center gap-2 border-l-4 border-cyan-500 pl-3 group transition-colors duration-300"
+                          className="scroll-mt-32 text-lg md:text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4 flex items-center gap-2 border-l-4 border-[var(--brand-accent)] pl-3 group transition-colors duration-300"
                           {...props}
                         >
                           {children}
@@ -346,16 +354,16 @@ function ProjectDetailsContent({
                       <p className="mb-4 leading-relaxed whitespace-pre-line" {...props} />
                     ),
                     ul: ({ ...props }) => (
-                      <ul className="list-disc pl-6 mb-4 space-y-2 marker:#e82432" {...props} />
+                      <ul className="list-disc pl-6 mb-4 space-y-2 marker:text-[var(--brand-accent)]" {...props} />
                     ),
                     ol: ({ ...props }) => (
-                      <ol className="list-decimal pl-6 mb-4 space-y-2 marker:#e82432" {...props} />
+                      <ol className="list-decimal pl-6 mb-4 space-y-2 marker:text-[var(--brand-accent)]" {...props} />
                     ),
                     li: ({ ...props }) => (
                       <li className="pl-1" {...props} />
                     ),
                     a: ({ ...props }) => (
-                      <a className="#e82432 hover:underline font-medium" {...props} />
+                      <a className="text-[var(--brand-accent)] hover:underline font-medium" {...props} />
                     ),
                     strong: ({ ...props }) => (
                       <strong className="font-bold text-gray-900 dark:text-white" {...props} />
@@ -368,9 +376,10 @@ function ProjectDetailsContent({
             </div>
 
         {/* Technologies Section */}
+        {project.technologies.length > 0 && (
         <div id="technologies" className="scroll-mt-32 pt-10 border-t border-gray-200 dark:border-neutral-800 mt-10">
           <h3 className="text-xl md:text-2xl font-bold font-outfit text-gray-900 dark:text-white mb-6 md:mb-10 lg:mb-14 xl:mb-15 flex items-center gap-3">
-            <Cpu className="w-7 h-7 md:w-9 md:h-9 #e82432" />
+            <Cpu className="w-7 h-7 md:w-9 md:h-9 text-[var(--brand-accent)]" />
             Technologies
           </h3>
           <div className="flex flex-wrap gap-4 md:gap-5">
@@ -383,7 +392,11 @@ function ProjectDetailsContent({
                 title={tech.name}
               >
                 <Image
-                  src={`/assets/projects-tech-img/${project.id}/${tech.icon}`}
+                  src={
+                    tech.icon.startsWith("/")
+                      ? tech.icon
+                      : `/assets/projects-tech-img/${project.id}/${tech.icon}`
+                  }
                   alt={tech.name}
                   width={48}
                   height={48}
@@ -393,14 +406,14 @@ function ProjectDetailsContent({
             ))}
           </div>
         </div>
+        )}
 
         {/* Live Preview Button */}
-        {project.liveLink && (
+        {(project.liveLink || project.designLink) && (
           <div id="live-preview" className="scroll-mt-32 pt-10">
             <GlassButton size="lg" contentClassName="flex items-center gap-2">
               <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[-5] flex items-center justify-center overflow-hidden">
                                                 <Strands
-                                                  colors={["#F97316", "#7C3AED", "#06B6D4"]}
                                                   count={5}
                                                   speed={0.5}
                                                   amplitude={0.9}
@@ -421,12 +434,12 @@ function ProjectDetailsContent({
                                                 />
                                               </div>
               <a
-                href={project.liveLink}
+                href={project.liveLink ?? project.designLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 font-black"
               >
-                <span>Live Preview</span>
+                <span>{project.liveLink ? "Live Preview" : "View Figma Design"}</span>
                 <ArrowUpRight className="w-7 h-7" />
               </a>
             </GlassButton>

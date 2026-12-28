@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { CornerDownRight } from "lucide-react";
@@ -27,24 +27,83 @@ const vashuProfile: SocialProfile = {
   headline: "Full-Stack Developer",
   location: "Rajkot, India",
   contributions: 342,
-  cover: "/assets/SocialIcon/social-linkedin.jpg",
-  linkedinCover: "/assets/SocialIcon/social-linkedin.jpg",
-  xCover: "/assets/SocialIcon/social-linkedin.jpg",
+  cover: "/assets/SocialIcon/social-cover.jpg",
+  linkedinCover: "/assets/SocialIcon/social-cover.jpg",
+  xCover: "/assets/SocialIcon/social-cover.jpg",
   links: {
     github: "https://github.com/Vashu2811",
     linkedin: "https://www.linkedin.com/in/vashu-mandora-656248312",
   },
 };
 
-const techLogos = [
-  { src: "/assets/myTechStack/chatgpt.png", alt: "ChatGPT", title: "ChatGPT" },
-  { src: "/assets/myTechStack/cursorAi.png", alt: "Cursor AI", title: "Cursor AI" },
-  { src: "/assets/myTechStack/linkedIn.png", alt: "LinkedIn", title: "LinkedIn" },
-  { src: "/assets/myTechStack/vscode.png", alt: "VSCode", title: "VSCode" },
-  { src: "/assets/myTechStack/GitHub.png", alt: "GitHub", title: "GitHub" },
-  { src: "/assets/myTechStack/gemini.png", alt: "Gemini", title: "Gemini" },
-  { src: "/assets/myTechStack/Notion.png", alt: "Notion", title: "Notion" },
+// To add a technology: drop its SVG in /public/assets/myTechStack and add a row here.
+const techStack: { name: string; file: string }[] = [
+  // Frontend
+  { name: "React.js", file: "react.svg" },
+  { name: "Next.js", file: "nextjs.svg" },
+  { name: "AngularJS", file: "angularjs.svg" },
+  { name: "Tailwind CSS", file: "tailwindcss.svg" },
+  { name: "Material UI", file: "mui.svg" },
+  // Backend
+  { name: "Node.js", file: "nodejs.svg" },
+  { name: "Python", file: "python.svg" },
+  { name: "EJS", file: "ejs.svg" },
+  { name: "Socket.IO", file: "socketio.svg" },
+  { name: "GraphQL", file: "graphql.svg" },
+  { name: "Prisma", file: "prisma.svg" },
+  // Databases
+  { name: "PostgreSQL", file: "postgresql.svg" },
+  { name: "pgvector", file: "pgvector.svg" },
+  { name: "MySQL", file: "mysql.svg" },
+  { name: "MongoDB", file: "mongodb.svg" },
+  { name: "Firebase", file: "firebase.svg" },
+  // Cloud & DevOps
+  { name: "AWS Lambda", file: "aws-lambda.svg" },
+  { name: "AWS EC2", file: "aws-ec2.svg" },
+  { name: "AWS S3", file: "aws-s3.svg" },
+  { name: "Google Cloud", file: "google-cloud.svg" },
+  { name: "Vercel", file: "vercel.svg" },
+  { name: "Render", file: "render.svg" },
+  { name: "Docker", file: "docker.svg" },
+  { name: "Postman", file: "postman.svg" },
+  // AI & integrations
+  { name: "OpenAI", file: "openai.svg" },
+  { name: "LangChain", file: "langchain.svg" },
+  { name: "Sarvam AI", file: "sarvam-ai.svg" },
+  { name: "ElevenLabs", file: "elevenlabs.svg" },
+  { name: "Twilio", file: "twilio.svg" },
+  { name: "WhatsApp Cloud API (Meta)", file: "whatsapp.svg" },
+  { name: "Razorpay", file: "razorpay.svg" },
+  // Motion & 3D
+  { name: "Framer Motion", file: "framer-motion.svg" },
+  { name: "GSAP", file: "gsap.svg" },
+  { name: "Three.js", file: "threejs.svg" },
+  // Design
+  { name: "Figma (UI/UX)", file: "figma.svg" },
+  { name: "Webflow", file: "webflow.svg" },
 ];
+
+// Every logo sits on the same white tile so dark marks (Next.js, Three.js,
+// Socket.IO, OpenAI) stay visible in dark mode.
+const techLogos = techStack.map(({ name, file }) => ({
+  title: name,
+  node: (
+    <span
+      title={name}
+      className="inline-flex items-center justify-center h-[var(--logoloop-logoHeight)] w-[var(--logoloop-logoHeight)] p-[16%] rounded-[26%] bg-white ring-1 ring-black/10 shadow-[0_1px_3px_rgba(0,0,0,0.25)]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/assets/myTechStack/${file}`}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="h-full w-full object-contain pointer-events-none"
+      />
+    </span>
+  ),
+}));
 
 
 interface HeroProps {
@@ -124,7 +183,6 @@ export default function Hero({ onLoaded }: HeroProps) {
                         text="engineering meets imagination."
                         repeat={true}
                         repeatDelay={10}
-                        colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]}
                       />
                     </strong>
               </motion.h1>
@@ -144,7 +202,6 @@ export default function Hero({ onLoaded }: HeroProps) {
             <GlassButton onClick={() => { window.location.href="/contact"}} size="default" contentClassName="flex items-center gap-2" className="relative z-10 ">
                <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[5] flex items-center justify-center overflow-hidden">
                       <Strands
-                        colors={["#F97316", "#7C3AED", "#06B6D4"]}
                         count={2}
                         speed={0.3}
                         amplitude={2}
@@ -185,7 +242,6 @@ export default function Hero({ onLoaded }: HeroProps) {
                   <h5 className="tech-stack-title text-base font-bold m-0 tracking-tight">
                     <DiaTextReveal
                       text="My Tech Stack"
-                      colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]}
                     />
                   </h5>
                 </div>
@@ -268,7 +324,6 @@ export default function Hero({ onLoaded }: HeroProps) {
                     text="engineering meets imagination."
                     repeat={true}
                     repeatDelay={10}
-                    colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]}
                   />
                 </strong>
               </motion.h1>
@@ -297,7 +352,6 @@ export default function Hero({ onLoaded }: HeroProps) {
                 <GlassButton size="lg" onClick={() => { window.location.href="/contact"}} showShadow={false} intensity={isDarkMode ? "subtle" : "intense"} contentClassName="flex items-center gap-2" className="relative z-10">
                   <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[5] flex items-center justify-center overflow-hidden">
                     <Strands
-                      colors={["#F97316", "#7C3AED", "#06B6D4"]}
                       count={2}
                       speed={0.3}
                       amplitude={2}
@@ -343,7 +397,6 @@ export default function Hero({ onLoaded }: HeroProps) {
                     >
                       <DiaTextReveal
                         text="My Tech Stack"
-                        colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]}
                       />
                     </h2>
                   </div>
@@ -387,7 +440,7 @@ function AvatarWithWave({
   className,
   style,
   imageSize,
-  spinningText = "VASHU MANDORA • FULL STACK DEVELOPER • ",
+  spinningText = "VASHU MANDORA â€¢ FULL STACK DEVELOPER â€¢ ",
 }: {
   className?: string;
   style?: React.CSSProperties;
@@ -482,7 +535,7 @@ function AvatarWithWave({
                     }
               }
             >
-              👋
+              ðŸ‘‹
             </motion.span>
 
             <motion.span

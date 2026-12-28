@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -149,7 +149,7 @@ export const TestimonialsColumn = (props: {
                       <span>{name}</span>
                       {/* Verified Badge */}
                       <svg
-                        className="w-4 h-4 text-blue-500 shrink-0 fill-current"
+                        className="w-4 h-4 text-[var(--brand-accent)] shrink-0 fill-current"
                         viewBox="0 0 20 20"
                       >
                         <path
@@ -192,10 +192,10 @@ export const Testimonials = () => {
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mt-4 text-neutral-900 dark:text-neutral-100">
             What my{" "}
             {!isDark ? 
-                          (<span className=" text-[#597a20] dark:text-[#fca5a5]">
-                            <DiaTextReveal textColor="#597a20" text={"users"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} />
-                          </span>) : (<span className=" text-[#597a20] dark:text-red-300">
-                            <DiaTextReveal textColor="#fca5a5" text={"users"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} />
+                          (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                            <DiaTextReveal textColor="#C89258" text={"users"} />
+                          </span>) : (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                            <DiaTextReveal textColor="#EFBE8A" text={"users"} />
                           </span>)}{" "} say
           </h2>
           <p className="text-center mt-3 text-sm sm:text-base text-neutral-500 dark:text-neutral-400">

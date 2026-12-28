@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useCallback, useMemo } from "react";
 import { motion, useSpring } from "framer-motion";
@@ -358,7 +358,7 @@ export function DemoOne({
       </div>
 
       <p className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-xs tracking-widest uppercase text-muted-foreground font-outfit select-none text-center px-4 flex items-center gap-2">
-        <span className="inline-block size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="inline-block size-1.5 rounded-full bg-[var(--brand-accent)] animate-pulse" />
         {hintText}
       </p>
     </section>

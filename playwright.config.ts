@@ -6,7 +6,7 @@ export default defineConfig({
   workers: 1,
   reporter: [["list"]],
   use: {
-    baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL || "http://localhost:3000",
+    baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL || "http://localhost:5400",
     trace: "off",
     video: "off",
     screenshot: "off",
@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "bun run start || npm run start",
-    url: "http://localhost:3000",
+    url: "http://localhost:5400",
     reuseExistingServer: true,
     timeout: 120 * 1000,
   },

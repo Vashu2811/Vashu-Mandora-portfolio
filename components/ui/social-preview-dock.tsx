@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Image from "next/image";
@@ -6,9 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Social Preview Dock — a row of social links sharing one preview card.
+ * Social Preview Dock â€” a row of social links sharing one preview card.
  *
- * One panel owns the card surface — border, background, rounding, shadow — and
+ * One panel owns the card surface â€” border, background, rounding, shadow â€” and
  * resizes itself between profiles, the way a navigation menu viewport does.
  * Hovering an icon measures that card's natural box and springs the panel's
  * width, height and x onto it while the contents cross-fade inside.
@@ -726,7 +726,7 @@ function LinkedinCard({
   const coverSrc =
     profile.linkedinCover ??
     profile.cover ??
-    "/assets/SocialIcon/social-linkedin.jpg";
+    "/assets/SocialIcon/social-cover.jpg";
 
   return (
     <div
@@ -767,7 +767,7 @@ function LinkedinCard({
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={-1}
-              className="shrink-0 rounded-full bg-blue-800 px-4 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              className="shrink-0 rounded-full bg-[var(--brand-accent-dark)] px-4 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               Connect
             </a>
@@ -794,7 +794,7 @@ function XCard({
   const coverSrc =
     profile.xCover ??
     profile.cover ??
-    "/assets/SocialIcon/social-linkedin.jpg";
+    "/assets/SocialIcon/social-cover.jpg";
 
   return (
     <div

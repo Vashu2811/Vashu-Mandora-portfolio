@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#181a1b"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#g1)"/>
+  <!-- Webhook Connection Paths -->
+  <path d="M260 338 C380 338, 410 230, 520 230" stroke="url(#gold)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+  <path d="M260 338 C380 338, 410 445, 520 445" stroke="url(#gold)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+  <path d="M720 338 L920 338" stroke="url(#gold)" stroke-width="2.5" opacity="0.85"/>
+  <!-- Left Node -->
+  <rect x="160" y="288" width="100" height="100" rx="24" fill="#202325" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="210" cy="338" r="18" fill="url(#gold)" opacity="0.9"/>
+  <!-- Center Hub: WhatsApp Speech Bubble -->
+  <rect x="490" y="218" width="240" height="240" rx="48" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M610 278 C565 278 530 310 530 350 C530 366 536 381 546 393 L536 424 L569 414 C581 420 595 423 610 423 C655 423 690 390 690 350 C690 310 655 278 610 278 Z" fill="url(#gold)" fill-opacity="0.14" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="582" cy="350" r="6" fill="#EFBE8A"/>
+  <circle cx="610" cy="350" r="6" fill="#EFBE8A"/>
+  <circle cx="638" cy="350" r="6" fill="#EFBE8A"/>
+  <!-- Right Delivery Cards -->
+  <rect x="880" y="236" width="170" height="72" rx="16" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="902" y="258" width="84" height="10" rx="5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="902" y="278" width="120" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="880" y="366" width="170" height="72" rx="16" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="902" y="388" width="96" height="10" rx="5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="902" y="408" width="110" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+</svg>

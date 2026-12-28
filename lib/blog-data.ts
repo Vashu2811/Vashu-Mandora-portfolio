@@ -155,6 +155,305 @@ The software engineer of 2026 is an **architect of agentic systems**—designing
 
 export const articles: Article[] = [
   {
+    id: "whatsapp-cloud-api-automation",
+    title: "Building Production WhatsApp Automation with Meta Cloud API, Webhooks & Node.js",
+    summary:
+      "A practical guide to integrating the Meta WhatsApp Business Cloud API—covering webhook signature verification, interactive quick-reply buttons, template messaging, and real-time booking alerts.",
+    href: "/blog/whatsapp-cloud-api-automation",
+    thumbnailUrl: "/assets/blog/whatsapp-api.svg",
+    publishedAt: "December 20, 2026",
+    readTime: "8 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "Backend & Systems" },
+      { name: "Engineering" },
+      { name: "WhatsApp API" },
+    ],
+    content: `
+Customer communication happens where users already spend their time—and for most businesses, that is **WhatsApp**. Using the official **Meta WhatsApp Cloud API**, you can build reliable, zero-middleware messaging pipelines directly from your Node.js or FastAPI backend.
+
+## 1. Webhook Verification & Signature Security
+
+Every incoming message or delivery receipt hits your webhook endpoint. Always verify the \`hub.verify_token\` during setup and validate the \`X-Hub-Signature-256\` HMAC header on every \`POST\` event before processing payloads.
+
+\`\`\`typescript
+import crypto from "crypto";
+
+export function verifyMetaSignature(rawBody: string, signature: string, appSecret: string) {
+  const expected = "sha256=" + crypto
+    .createHmac("sha256", appSecret)
+    .update(rawBody)
+    .digest("hex");
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature));
+}
+\`\`\`
+
+## 2. Sending Interactive Slot & Order Confirmations
+
+Instead of plain text walls, use **Interactive Reply Buttons** and **Approved Message Templates** so users can confirm, reschedule, or trigger support in a single tap.
+
+- **Idempotent Queueing:** Store every \`wamid\` (WhatsApp Message ID) in PostgreSQL or Redis so webhook retries never duplicate notifications.
+- **24-Hour Session Window:** Use free-form interactive messages inside active 24-hour customer windows, and fall back to pre-approved utility templates outside the window.
+- **Real-Time Sync:** Forward delivery statuses (\`sent\`, \`delivered\`, \`read\`) over Socket.IO to keep your admin dashboard live.
+    `,
+  },
+  {
+    id: "production-llm-integration-architecture",
+    title: "Production LLM Integration: Structured Outputs, RAG Pipelines & Fallback Routing",
+    summary:
+      "How to move beyond fragile prompt wrappers—implementing Zod/Pydantic structured extraction, vector database retrieval, streaming responses, and multi-model fallback reliability.",
+    href: "/blog/production-llm-integration-architecture",
+    thumbnailUrl: "/assets/blog/llm-integration.svg",
+    publishedAt: "December 14, 2026",
+    readTime: "9 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "AI & Agents" },
+      { name: "Backend & Systems" },
+      { name: "LLM" },
+    ],
+    content: `
+Shipping an LLM feature to real users requires **deterministic data contracts**, low-latency retrieval, and graceful degradation when upstream model APIs spike in latency.
+
+## 1. Enforcing Structured JSON Outputs
+
+Never parse raw markdown with regex in production. Use schema-constrained outputs (Pydantic in **FastAPI** or Zod in **TypeScript**) so downstream databases and UI components receive guaranteed types.
+
+\`\`\`python
+from pydantic import BaseModel
+from openai import OpenAI
+
+class ExtractedClause(BaseModel):
+    title: str
+    risk_level: str
+    summary: str
+
+client = OpenAI()
+response = client.beta.chat.completions.parse(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": document_text}],
+    response_format=ExtractedClause,
+)
+\`\`\`
+
+## 2. Hybrid Vector Retrieval & Token Budgeting
+
+- **Chunking with Overlap:** Split long PDFs and governance records into 400–600 token semantic chunks with 15% overlap so context never breaks mid-clause.
+- **Metadata Filtering:** Filter vector queries by \`tenant_id\` and \`document_type\` *before* cosine similarity scoring.
+- **Provider Fallbacks:** Wrap LLM calls with exponential backoff and automatic fallback to a secondary model if rate limits hit.
+    `,
+  },
+  {
+    id: "ai-insta-youtube-post-thumbnail-pipeline",
+    title: "Automating Instagram Carousels & High-CTR YouTube Thumbnails with AI",
+    summary:
+      "Designing an end-to-end creator pipeline that turns a single technical topic into hook-driven Instagram carousels, YouTube scripts, and brand-consistent high-CTR thumbnails.",
+    href: "/blog/ai-insta-youtube-post-thumbnail-pipeline",
+    thumbnailUrl: "/assets/blog/insta-youtube-ai.svg",
+    publishedAt: "December 08, 2026",
+    readTime: "7 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "AI & Agents" },
+      { name: "Frontend & UI" },
+      { name: "Creator Tech" },
+    ],
+    content: `
+Creators and developer brands spend hours formatting the same idea for **Instagram Carousels**, **YouTube Shorts**, and **YouTube Thumbnails**. By combining LLMs with programmatic canvas/image generation, you can ship consistent visual assets in minutes.
+
+## 1. Hook-First Content Structuring
+
+An effective social post starts with visual hierarchy and curiosity gaps—not dense paragraphs:
+
+- **Slide 1 / Thumbnail:** Maximum 3–5 punchy words, high-contrast focal subject, and a single accent color (\`#EFBE8A\` on \`#181a1b\`) for instant mobile scannability.
+- **Slides 2–6 (Value Breakdown):** One core insight or code snippet per frame with generous breathing room.
+- **Final Slide (CTA):** Clear action—comment a keyword, try the live demo, or subscribe.
+
+## 2. Programmatic Thumbnail & Post Pipeline
+
+1. **Topic → Script & Slide JSON:** An LLM generates the YouTube hook, 6 carousel slides, and thumbnail title variants.
+2. **Visual Layering:** Generate clean dark-mode hero artwork via AI image models, then composite crisp typography and brand borders using HTML-to-Image / Canvas templates.
+3. **A/B Title & CTR Tracking:** Store thumbnail variants alongside impression CTR metrics to continuously refine visual composition.
+    `,
+  },
+  {
+    id: "modern-qa-playwright-ai-testing",
+    title: "Zero-Regression QA: End-to-End Playwright Suites, API Contracts & Perf Budgets",
+    summary:
+      "How to catch UI regressions, broken responsive layouts, and slow API endpoints before production using Playwright E2E suites, visual diffs, and automated performance gates.",
+    href: "/blog/modern-qa-playwright-ai-testing",
+    thumbnailUrl: "/assets/blog/qa-testing.svg",
+    publishedAt: "December 02, 2026",
+    readTime: "8 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "Engineering" },
+      { name: "Frontend & UI" },
+      { name: "QA" },
+    ],
+    content: `
+Fast iteration only works when your **QA pipeline** gives you confidence to ship daily. Relying on manual click-testing breaks down the moment your app grows beyond a handful of routes.
+
+## 1. Testing Critical User Journeys with Playwright
+
+Focus E2E coverage on revenue-critical and high-traffic flows: authentication, form submissions, slot booking, payment callbacks, and theme/responsive behavior.
+
+\`\`\`typescript
+import { test, expect } from "@playwright/test";
+
+test("booking flow confirms slot and renders receipt", async ({ page }) => {
+  await page.goto("/work");
+  await expect(page).toHaveTitle(/Vashu Mandora/);
+
+  const mainHeading = page.locator("h1");
+  await expect(mainHeading).toBeVisible();
+});
+\`\`\`
+
+## 2. Performance & Core Web Vitals Gates
+
+- **LCP & CLS Budgets:** Run automated Playwright performance specs (\`npm run perf\`) to assert Largest Contentful Paint stays under 2.5s and Cumulative Layout Shift stays near \`0.0\`.
+- **API Contract Validation:** Assert status codes, response schemas, and error states across Postman/CI suites before merging.
+- **Cross-Viewport Snapshots:** Verify desktop (\`1440px\`), tablet (\`768px\`), and mobile (\`390px\`) breakpoints automatically on every PR.
+    `,
+  },
+  {
+    id: "conversational-ai-chatbot-rag-voice",
+    title: "Architecting Context-Aware AI Chatbots with RAG, Memory & Multilingual Voice",
+    summary:
+      "Building next-gen customer and internal AI assistants using streaming SSE responses, vector memory, and multilingual Speech-to-Text / Text-to-Speech via Sarvam AI and ElevenLabs.",
+    href: "/blog/conversational-ai-chatbot-rag-voice",
+    thumbnailUrl: "/assets/blog/ai-chatbot.svg",
+    publishedAt: "November 25, 2026",
+    readTime: "9 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "AI & Agents" },
+      { name: "Backend & Systems" },
+      { name: "Chatbot" },
+    ],
+    content: `
+Modern AI chatbots are no longer static FAQ widgets. Users expect **instant streaming answers**, accurate knowledge grounded in your live docs, and seamless **voice interaction** in their preferred language.
+
+## 1. Streaming + Grounded Retrieval (RAG)
+
+To eliminate awkward loading spinners, stream tokens directly from your FastAPI or Next.js Route Handler over **Server-Sent Events (SSE)** while injecting top-k vector search results into the system context.
+
+- **Session Memory:** Keep the last 6–10 turns in fast Redis/session storage and summarize older turns to control token costs.
+- **Citation Guardrails:** Instruct the model to cite source document IDs and explicitly say *"I don't have that info"* when retrieval confidence is low.
+
+## 2. Adding Multilingual Voice (Sarvam AI + ElevenLabs)
+
+1. **Speech-to-Text (STT):** Capture browser audio chunks and transcribe regional & English queries accurately using **Sarvam AI**.
+2. **Reasoning & Tool Execution:** Run the transcript through your LLM agent to check booking slots, order status, or knowledge bases.
+3. **Text-to-Speech (TTS):** Stream natural-sounding voice replies back via **ElevenLabs** or Sarvam TTS with low time-to-first-audio.
+    `,
+  },
+  {
+    id: "ai-agentic-websites-nextgen-ux",
+    title: "AI-Agentic Websites: Designing Interfaces That Reason, Act & Adapt in Real Time",
+    summary:
+      "Moving beyond static landing pages—how generative UI, intent-aware navigation, and embedded AI agents transform websites into active, goal-completing web applications.",
+    href: "/blog/ai-agentic-websites-nextgen-ux",
+    thumbnailUrl: "/assets/blog/agentic-website.svg",
+    publishedAt: "November 18, 2026",
+    readTime: "8 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "AI & Agents" },
+      { name: "Frontend & UI" },
+      { name: "Engineering" },
+    ],
+    content: `
+Traditional websites force visitors to hunt through menus, read long pages, and fill out rigid forms. **AI-Agentic Websites** flip that model: the interface itself understands user intent, surfaces the right interactive component, and executes actions safely.
+
+## 1. From Static Pages to Generative UI
+
+Instead of returning walls of text, an agentic frontend maps structured tool responses directly to rich React components—interactive pricing calculators, live slot pickers, or filtered project showcases.
+
+\`\`\`tsx
+// Rendering interactive UI directly from an agent tool call
+if (toolCall.name === "show_available_slots") {
+  return <SlotPickerGrid slots={toolCall.result.slots} onSelect={handleBook} />;
+}
+\`\`\`
+
+## 2. Core Principles of Agentic Web UX
+
+- **Human-in-the-Loop Approvals:** Let the AI prepare drafts, bookings, or configurations, while giving the user one-click **Approve / Edit** control.
+- **Zero-Friction Scroll & Motion:** Combine **Framer Motion** and **GSAP** state transitions so UI morphs smoothly as the user's context evolves.
+- **Observability:** Log every tool invocation and latency metric so you can audit how visitors interact with your agentic flows.
+    `,
+  },
+  {
+    id: "realtime-whatsapp-booking-system",
+    title: "Designing a Real-Time Slot Booking Engine with Firebase, Razorpay & WhatsApp",
+    summary:
+      "How to build a conflict-free appointment and slot booking system featuring atomic slot locking, Razorpay payment verification webhooks, and instant WhatsApp confirmations.",
+    href: "/blog/realtime-whatsapp-booking-system",
+    thumbnailUrl: "/assets/blog/booking-system.svg",
+    publishedAt: "November 10, 2026",
+    readTime: "8 min read",
+    author: {
+      name: "Vashu Mandora",
+      avatarUrl: "/new-photo.jpg",
+    },
+    tags: [
+      { name: "Backend & Systems" },
+      { name: "Engineering" },
+      { name: "Booking System" },
+    ],
+    content: `
+A booking system looks simple on the surface—until two users click the **exact same 4:00 PM slot** at the same millisecond. Building a reliable booking engine requires atomic state transitions, verified payment webhooks, and instant notifications.
+
+## 1. Preventing Double-Bookings with Atomic Locks
+
+Use transactional locks in **PostgreSQL** or **Firebase Firestore Transactions** to transition a slot from \`available\` → \`held\` (with a 5-minute TTL) → \`confirmed\`.
+
+\`\`\`typescript
+await db.runTransaction(async (tx) => {
+  const slotRef = db.collection("slots").doc(slotId);
+  const snap = await tx.get(slotRef);
+
+  if (snap.data()?.status !== "available") {
+    throw new Error("Slot already reserved");
+  }
+
+  tx.update(slotRef, {
+    status: "held",
+    heldBy: userId,
+    expiresAt: Date.now() + 5 * 60 * 1000,
+  });
+});
+\`\`\`
+
+## 2. Razorpay Webhooks + Automated WhatsApp Receipts
+
+1. **Checkout & Hold:** Create a Razorpay order while the slot is \`held\`.
+2. **Webhook Verification:** Confirm \`payment.captured\` server-side using Razorpay's webhook signature—never trust client-side callbacks alone.
+3. **Instant WhatsApp Alert:** Trigger a **Meta WhatsApp Cloud API** template message with the booking ID, date, time, and calendar link the moment payment clears.
+    `,
+  },
+  // Existing articles below
+  {
     id: "nextjs-16-react-compiler",
     title: "Mastering Next.js & React 19: The Compiler, Server Actions, and Partial Prerendering (PPR)",
     summary:

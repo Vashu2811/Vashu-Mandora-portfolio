@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useMemo, useRef } from "react";
 import { Search, Filter, X } from "lucide-react";
@@ -266,11 +266,11 @@ export const BlogHeaderFeaturedPost01 = () => {
                 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight font-outfit text-neutral-900 dark:text-neutral-50 leading-tight"
               />{" "}
                     {!isDark ? 
-              (<span className=" text-[#597a20] dark:text-[#fca5a5]">
-                <DiaTextReveal textColor="#597a20" text={"Insights"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} delay={0.5}
+              (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                <DiaTextReveal textColor="#C89258" text={"Insights"} delay={0.5}
                 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight font-outfit text-neutral-900 dark:text-neutral-50 leading-tight"/>
-              </span>) : (<span className=" text-[#597a20] dark:text-red-300">
-                <DiaTextReveal textColor="#fca5a5" text={"Insights"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} delay={0.5}
+              </span>) : (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                <DiaTextReveal textColor="#EFBE8A" text={"Insights"} delay={0.5}
                 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight font-outfit text-neutral-900 dark:text-neutral-50 leading-tight" />
               </span>)}
               {" "}
@@ -317,7 +317,7 @@ export const BlogHeaderFeaturedPost01 = () => {
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
                   placeholder="Search by topic, keyword, or technology..."
-                  className="w-full rounded-xl border border-neutral-200/90 dark:border-white/10 bg-white/90 dark:bg-neutral-900/80 pl-[2.7rem] pr-10 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 backdrop-blur-md shadow-sm transition-all duration-300 focus:border-neutral-400 dark:focus:border-[#d4ff80] focus:outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-[#d4ff80]/20"
+                  className="w-full rounded-xl border border-neutral-200/90 dark:border-white/10 bg-white/90 dark:bg-neutral-900/80 pl-[2.7rem] pr-10 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 backdrop-blur-md shadow-sm transition-all duration-300 focus:border-neutral-400 dark:focus:border-[var(--brand-accent)] focus:outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-[var(--brand-accent)]/20"
                 />
                 <Search className="absolute left-2 top-1/2 size-5 -translate-y-1/2 text-neutral-400" />
                 {searchQuery && (
@@ -340,7 +340,7 @@ export const BlogHeaderFeaturedPost01 = () => {
                   value={searchQuery}
                   onChange={(e) => handleSearchChange(e.target.value)}
                   placeholder="Search by topic, keyword, or technology..."
-                  className="w-full rounded-xl border border-neutral-200/90 dark:border-white/10 bg-white/90 dark:bg-neutral-900/80 pl-[2.7rem] pr-10 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 backdrop-blur-md shadow-sm transition-all duration-300 focus:border-neutral-400 dark:focus:border-[#d4ff80] focus:outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-[#d4ff80]/20"
+                  className="w-full rounded-xl border border-neutral-200/90 dark:border-white/10 bg-white/90 dark:bg-neutral-900/80 pl-[2.7rem] pr-10 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 backdrop-blur-md shadow-sm transition-all duration-300 focus:border-neutral-400 dark:focus:border-[var(--brand-accent)] focus:outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-[var(--brand-accent)]/20"
                 />
                 <Search className="absolute left-2 top-1/2 size-5 -translate-y-1/2 text-neutral-400" />
                 {searchQuery && (
@@ -398,7 +398,7 @@ export const BlogHeaderFeaturedPost01 = () => {
                 setActiveTab("all");
                 setSearchQuery("");
               }}
-              className="mt-4 rounded-xl bg-neutral-900 text-white dark:bg-[#d4ff80] dark:text-black px-4 py-2 text-xs font-bold shadow-md transition-colors"
+              className="mt-4 rounded-xl bg-neutral-900 text-white dark:bg-[var(--brand-accent)] dark:text-black px-4 py-2 text-xs font-bold shadow-md transition-colors"
             >
               Reset filters
             </button>

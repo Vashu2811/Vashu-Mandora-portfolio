@@ -1,10 +1,9 @@
-"use client";
+﻿"use client";
 
+import { useCallback, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Redo2 } from "lucide-react";
-import { useState } from "react";
-import { sendEmail } from "@/app/actions";
 import Image from "next/image";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal";
@@ -12,6 +11,13 @@ import { GlassButton } from "@/components/ui/glass-button";
 import Strands from "@/components/Strands";
 import { useDarkMode } from "@/hooks/use-dark-mode";
 import ScrollArrow from "@/components/ScrollArrow";
+import ContactEntrance, {
+  ContactEntranceArrow,
+  ContactEntranceSide,
+} from "@/components/contact/ContactEntrance";
+import { ContactHoneypot, ContactSubmitLabel, ContactToast } from "@/components/ContactFormFeedback";
+import { CONTACT_LIMITS } from "@/lib/contact";
+import { useContactForm } from "@/hooks/use-contact-form";
 import type { SocialProfile } from "@/components/ui/social-preview-dock";
 
 const Testimonials = dynamic(
@@ -34,9 +40,9 @@ const vashuProfile: SocialProfile = {
   headline: "Full-Stack Developer",
   location: "Rajkot, India",
   contributions: 342,
-  cover: "/assets/SocialIcon/social-linkedin.jpg",
-  linkedinCover: "/assets/SocialIcon/social-linkedin.jpg",
-  xCover: "/assets/SocialIcon/social-linkedin.jpg",
+  cover: "/assets/SocialIcon/social-cover.jpg",
+  linkedinCover: "/assets/SocialIcon/social-cover.jpg",
+  xCover: "/assets/SocialIcon/social-cover.jpg",
   links: {
     github: "https://github.com/Vashu2811",
     linkedin: "https://www.linkedin.com/in/vashu-mandora-656248312",
@@ -44,27 +50,33 @@ const vashuProfile: SocialProfile = {
 };
 
 export default function ContactPage() {
-  const [formState, setFormState] = useState<"idle" | "sending" | "sent">(
-    "idle"
-  );
+  const { status: formState, toast, dismissToast, handleSubmit, handleInput, formRef } = useContactForm();
   const isMobile = useIsMobile();
   const isDark = useDarkMode();
+  // Kept here, not in the entrance, so it survives the phone/desktop swap.
+  const [entrancePlayed, setEntrancePlayed] = useState(false);
+  const markEntrancePlayed = useCallback(() => setEntrancePlayed(true), []);
 
   if (isMobile === undefined) return null;
 
   return (
     <>
+      <ContactToast toast={toast} onDismiss={dismissToast} />
       {isMobile ? (
         <main>
           <section className="contact-section" style={{ paddingBottom: "0" }}>
             <div className="container">
+              <ContactEntrance
+                // A key per layout: the phone and desktop trees must not share
+                // one instance, or the swap would leave half of it unanimated.
+                key={isMobile ? "phone" : "desktop"}
+                compact={isMobile}
+                played={entrancePlayed}
+                onPlayed={markEntrancePlayed}
+              >
               <div className="footer-grid" style={{ marginBottom: 0 }}>
                 {/* Left Content */}
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8 }}
-                >
+                <ContactEntranceSide side="left">
                  <GlassButton
                     className="stat-label"
                     style={{ display: "block", marginBottom: "1.5rem" }}
@@ -84,10 +96,10 @@ export default function ContactPage() {
                   <h1 style={{ fontSize: "3rem" }} className="contact-headline">
                     Let&apos;s build something{" "}
                     {!isDark ?
-                      (<span className=" text-[#597a20] dark:text-[#fca5a5]">
-                        <DiaTextReveal textColor="#597a20" text={"extraordinary"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} />
-                      </span>) : (<span className=" text-[#597a20] dark:text-red-300">
-                        <DiaTextReveal textColor="#fca5a5" text={"extraordinary"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} />
+                      (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                        <DiaTextReveal textColor="#C89258" text={"extraordinary"} />
+                      </span>) : (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                        <DiaTextReveal textColor="#EFBE8A" text={"extraordinary"} />
                       </span>)}{" "}
                     together.
                   </h1>
@@ -133,32 +145,21 @@ export default function ContactPage() {
                       </div>
                     </a>
                   </div>
-                </motion.div>
+                </ContactEntranceSide>
               </div>
               {/* Right Side: Form */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
+              <ContactEntranceSide
+                side="right"
                 style={{
                   marginLeft: "auto",
                   marginRight: "auto",
                 }}
               >
                 <form
-                  action={async (formData) => {
-                    setFormState("sending");
-                    const result = await sendEmail(formData);
-                    if (result.success) {
-                      setFormState("sent");
-                      setTimeout(() => setFormState("idle"), 3000);
-                      const form = document.querySelector("form");
-                      if (form) form.reset();
-                    } else {
-                      alert(result.error);
-                      setFormState("idle");
-                    }
-                  }}
+                  ref={formRef}
+                  onSubmit={handleSubmit}
+                  onInput={handleInput}
+                  noValidate
                   className="contact-card-mobile bg-[#f9f9f7] dark:bg-[#131516] border border-[#e2e1d9] dark:border-[#393e41]"
                   style={{
                     borderRadius: "1rem",
@@ -169,6 +170,7 @@ export default function ContactPage() {
                     <input
                       type="text"
                       name="name"
+                      maxLength={CONTACT_LIMITS.name}
                       required
                       className="form-input bg-[#ffffff] dark:bg-[#191b1d] border-[#e2e1d9] dark:border-[#393e41] text-[#0e1012] dark:text-[#d8d4cf] placeholder:text-[#9e9b95] dark:placeholder:text-[#6e6a64]"
                       style={{
@@ -184,6 +186,7 @@ export default function ContactPage() {
                     <input
                       type="email"
                       name="email"
+                      maxLength={CONTACT_LIMITS.email}
                       required
                       className="form-input bg-[#ffffff] dark:bg-[#191b1d] border-[#e2e1d9] dark:border-[#393e41] text-[#0e1012] dark:text-[#d8d4cf] placeholder:text-[#9e9b95] dark:placeholder:text-[#6e6a64]"
                       style={{
@@ -198,6 +201,7 @@ export default function ContactPage() {
                     <label className="form-label text-[#2e3035] dark:text-[#d8d4cf]">Your Message</label>
                     <textarea
                       name="message"
+                      maxLength={CONTACT_LIMITS.message}
                       required
                       rows={5}
                       className="form-textarea bg-[#ffffff] dark:bg-[#191b1d] border-[#e2e1d9] dark:border-[#393e41] text-[#0e1012] dark:text-[#d8d4cf] placeholder:text-[#9e9b95] dark:placeholder:text-[#6e6a64]"
@@ -209,16 +213,18 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  <ContactHoneypot />
+
                   <GlassButton
                     size="lg"
                     type="submit"
                     disabled={formState !== "idle"}
+                    aria-busy={formState === "sending"}
                     className="w-full mt-4 mb-9"
                     contentClassName="w-full flex justify-center text-lg font-black bg-black/5 text-black dark:bg-white/10 dark:text-white"
                   >
                     <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[-5] flex items-center justify-center overflow-hidden">
                       <Strands
-                        colors={["#F97316", "#7C3AED", "#06B6D4"]}
                         count={5}
                         speed={0.5}
                         amplitude={0.9}
@@ -238,14 +244,11 @@ export default function ContactPage() {
                         hueShift={0}
                       />
                     </div>
-                    {formState === "idle"
-                      ? "Send Message"
-                      : formState === "sending"
-                      ? "Sending..."
-                      : "Message Sent!"}
+                    <ContactSubmitLabel status={formState} />
                   </GlassButton>
                 </form>
-              </motion.div>
+              </ContactEntranceSide>
+              </ContactEntrance>
             </div>
             <div className="mt-9">
               <Testimonials />
@@ -256,13 +259,17 @@ export default function ContactPage() {
         <main>
           <section className="contact-section">
             <div className="container">
+              <ContactEntrance
+                // A key per layout: the phone and desktop trees must not share
+                // one instance, or the swap would leave half of it unanimated.
+                key={isMobile ? "phone" : "desktop"}
+                compact={isMobile}
+                played={entrancePlayed}
+                onPlayed={markEntrancePlayed}
+              >
               <div className="footer-grid" style={{ marginBottom: 0 }}>
                 {/* Left Content */}
-                <motion.div
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8 }}
-                >
+                <ContactEntranceSide side="left">
                   <GlassButton
                     className="stat-label"
                     style={{ display: "block", marginBottom: "1.5rem" }}
@@ -282,10 +289,10 @@ export default function ContactPage() {
                   <h1 className="contact-headline mt-[4rem]">
                     Let&apos;s build something{" "}
                     {!isDark ? 
-              (<span className=" text-[#597a20] dark:text-[#fca5a5]">
-                <DiaTextReveal textColor="#597a20" text={"extraordinary"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} />
-              </span>) : (<span className=" text-[#597a20] dark:text-red-300">
-                <DiaTextReveal textColor="#fca5a5" text={"extraordinary"} colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]} />
+              (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                <DiaTextReveal textColor="#C89258" text={"extraordinary"} />
+              </span>) : (<span className=" text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]">
+                <DiaTextReveal textColor="#EFBE8A" text={"extraordinary"} />
               </span>)}{" "}
                     together.
                   </h1>
@@ -320,16 +327,11 @@ export default function ContactPage() {
                       </div>
                     </a>
                   <ScrollArrow className="mt-[2rem]" />
-                 
-                </motion.div>
+                  <ContactEntranceArrow />
+                </ContactEntranceSide>
 
                 {/* Right Side: Form */}
-                <motion.div
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                  className="z-[10]"
-                >
+                <ContactEntranceSide side="right">
                   <GlassButton
                     asChild
                     showHighlight={false}
@@ -344,28 +346,10 @@ export default function ContactPage() {
                     contentClassName="w-full h-full"
                   >
                     <form
-                      action={async (formData) => {
-                        setFormState("sending");
-
-                        const result = await sendEmail(formData);
-
-                        if (result.success) {
-                          setFormState("sent");
-
-                          setTimeout(() => {
-                            setFormState("idle");
-                          }, 3000);
-
-                          const form = document.querySelector("form");
-
-                          if (form) {
-                            form.reset();
-                          }
-                        } else {
-                          alert(result.error);
-                          setFormState("idle");
-                        }
-                      }}
+                      ref={formRef}
+                      onSubmit={handleSubmit}
+                      onInput={handleInput}
+                      noValidate
                     >
                       <div className="form-group">
                         <label className="form-label text-[#2e3035] dark:text-[#d8d4cf]">Full Name</label>
@@ -373,6 +357,7 @@ export default function ContactPage() {
                         <input
                           type="text"
                           name="name"
+                          maxLength={CONTACT_LIMITS.name}
                           required
                           className="form-input bg-[#ffffff] dark:bg-[#191b1d] border-[#e2e1d9] dark:border-[#393e41] text-[#0e1012] dark:text-[#d8d4cf] placeholder:text-[#9e9b95] dark:placeholder:text-[#6e6a64]"
                           style={{ paddingLeft: "1.5rem" }}
@@ -386,6 +371,7 @@ export default function ContactPage() {
                         <input
                           type="email"
                           name="email"
+                          maxLength={CONTACT_LIMITS.email}
                           required
                           className="form-input bg-[#ffffff] dark:bg-[#191b1d] border-[#e2e1d9] dark:border-[#393e41] text-[#0e1012] dark:text-[#d8d4cf] placeholder:text-[#9e9b95] dark:placeholder:text-[#6e6a64]"
                           style={{ paddingLeft: "1.5rem" }}
@@ -398,6 +384,7 @@ export default function ContactPage() {
 
                         <textarea
                           name="message"
+                          maxLength={CONTACT_LIMITS.message}
                           required
                           rows={5}
                           className="form-textarea bg-[#ffffff] dark:bg-[#191b1d] border-[#e2e1d9] dark:border-[#393e41] text-[#0e1012] dark:text-[#d8d4cf] placeholder:text-[#9e9b95] dark:placeholder:text-[#6e6a64]"
@@ -406,10 +393,13 @@ export default function ContactPage() {
                         />
                       </div>
 
+                      <ContactHoneypot />
+
                       <GlassButton
                         size="lg"
                         type="submit"
                         disabled={formState !== "idle"}
+                    aria-busy={formState === "sending"}
                         showShadow={false}
                         borderStyle="glass"
                         className="w-full mt-4 mb-8"
@@ -417,7 +407,6 @@ export default function ContactPage() {
                       >
                         <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[-5] flex items-center justify-center overflow-hidden">
                           <Strands
-                            colors={["#F97316", "#7C3AED", "#06B6D4"]}
                             count={5}
                             speed={0.5}
                             amplitude={0.9}
@@ -438,16 +427,13 @@ export default function ContactPage() {
                           />
                         </div>
 
-                        {formState === "idle"
-                          ? "Send Message"
-                          : formState === "sending"
-                            ? "Sending..."
-                            : "Message Sent!"}
+                        <ContactSubmitLabel status={formState} />
                       </GlassButton>
                     </form>
                   </GlassButton>
-                </motion.div>
+                </ContactEntranceSide>
               </div>
+              </ContactEntrance>
             </div>
               <div className="mt-[8rem] mb-[4rem] mx-[10rem] border-2 border-t-black/5 dark:border-white/5"></div>
               <Testimonials />

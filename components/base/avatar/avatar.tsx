@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { cx } from "@/utils/cx";
@@ -32,7 +32,7 @@ export const Avatar: React.FC<AvatarProps> = ({
     <div
       tabIndex={focusable ? 0 : -1}
       className={cx(
-        "relative shrink-0 overflow-hidden rounded-full border-[1px] bg-pink-100 dark:bg-blue-100 font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-purple-500 focus-visible:outline-offset-2",
+        "relative shrink-0 overflow-hidden rounded-full border-[1px] bg-[var(--brand-accent-light)]/30 dark:bg-[var(--brand-accent)]/20 font-semibold text-white shadow-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[var(--brand-accent)] focus-visible:outline-offset-2",
         sizeClasses[size],
         className
       )}
@@ -52,7 +52,7 @@ export const Avatar: React.FC<AvatarProps> = ({
           showShadow={false}
         />
       ) : (
-        <div className="flex size-full items-center justify-center bg-gradient-to-tr from-purple-600 to-indigo-500 uppercase">
+        <div className="flex size-full items-center justify-center bg-gradient-to-tr from-[var(--brand-accent-dark)] to-[var(--brand-accent)] uppercase">
           {alt.slice(0, 2)}
         </div>
       )}

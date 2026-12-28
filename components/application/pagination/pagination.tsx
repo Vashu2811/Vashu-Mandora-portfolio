@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -36,7 +36,7 @@ export const PaginationPageDefault: React.FC<PaginationProps> = ({
         disabled={currentPage <= 1}
         onClick={() => onPageChange && onPageChange(currentPage - 1)}
         contentClassName={cx(
-          "inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4ff80]",
+          "inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]",
           rounded ? "rounded-full border border-black/10 dark:border-white/10 bg-white/80 dark:bg-neutral-900/80 hover:bg-neutral-100 dark:hover:bg-neutral-800" : "rounded-lg",
           currentPage <= 1
             ? "opacity-40 cursor-not-allowed text-neutral-400"
@@ -60,7 +60,7 @@ export const PaginationPageDefault: React.FC<PaginationProps> = ({
                 "flex size-10 items-center justify-center text-sm font-semibold transition-all duration-200",
                 rounded ? "rounded-full" : "rounded-lg",
                 isCurrent
-                  ? "bg-[#d4ff80] text-black font-extrabold shadow-md shadow-[#d4ff80]/20 scale-105"
+                  ? "bg-[var(--brand-accent)] text-black font-extrabold shadow-md shadow-[var(--brand-accent)]/20 scale-105"
                   : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
               )}
             >
@@ -76,7 +76,7 @@ export const PaginationPageDefault: React.FC<PaginationProps> = ({
         disabled={currentPage >= totalPages}
         onClick={() => onPageChange && onPageChange(currentPage + 1)}
         contentClassName={cx(
-          "inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4ff80]",
+          "inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]",
           rounded ? "rounded-full border border-black/10 dark:border-white/10 bg-white/80 dark:bg-neutral-900/80 hover:bg-neutral-100 dark:hover:bg-neutral-800" : "rounded-lg",
           currentPage >= totalPages
             ? "opacity-40 cursor-not-allowed text-neutral-400"

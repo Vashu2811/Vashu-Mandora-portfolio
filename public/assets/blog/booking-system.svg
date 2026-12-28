@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g7" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#181a1b"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#g7)"/>
+  <!-- Calendar Slot Matrix -->
+  <rect x="310" y="138" width="580" height="400" rx="28" fill="#202325" stroke="url(#gold)" stroke-width="2.2"/>
+  <line x1="310" y1="212" x2="890" y2="212" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <rect x="360" y="166" width="160" height="16" rx="8" fill="#EFBE8A" opacity="0.85"/>
+  <!-- 3x2 Slot Grid -->
+  <rect x="360" y="246" width="144" height="106" rx="18" fill="#181a1b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="528" y="246" width="144" height="106" rx="18" fill="url(#gold)" fill-opacity="0.2" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M578 300 L595 317 L626 284" stroke="#EFBE8A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="696" y="246" width="144" height="106" rx="18" fill="#181a1b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="360" y="376" width="144" height="106" rx="18" fill="#181a1b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="528" y="376" width="144" height="106" rx="18" fill="#181a1b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="696" y="376" width="144" height="106" rx="18" fill="#181a1b" stroke="#EFBE8A" stroke-opacity="0.45"/>
+</svg>

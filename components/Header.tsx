@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,6 +27,7 @@ const navItems = [
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -190,7 +191,7 @@ export default function Header() {
                             onClick={() => setIsOpen(false)}
                             className={`block py-3 px-4 rounded-2xl text-sm font-bold transition-all ${
                               pathname === item.path
-                                ? " text-emerald-600 dark:text-emerald-400 font-black"
+                                ? " text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] font-black"
                                 : "text-gray-700 dark:text-gray-300 font-black"
                             }`}
                           >
@@ -207,7 +208,7 @@ export default function Header() {
                       className="w-full pt-2 mb-2"
                     >
                       <GlassButton
-                        onClick={() => { window.location.href="/resume"; setIsOpen(false)}}
+                        onClick={() => { router.push("/resume"); setIsOpen(false)}}
                         showShadow={false}
                         size="sm"
                         intensity={isDark ? "subtle" : "intense"}
@@ -283,7 +284,7 @@ export default function Header() {
                       href={item.path}
                       className={`py-1.5 px-4 rounded-full text-sm font-bold transition-all ${
                         pathname === item.path
-                          ? "nav-link active text-transparent bg-[linear-gradient(90deg,rgb(33,133,0)_0%,rgb(255,255,255)_200%)] bgj-[length:200%_auto] bg-clip-text [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] border border-[rgba(33,133,0,0.4)] shadow-[0_0_10px_rgba(33,133,0,0.1)] animate-shine-green"
+                          ? "nav-link active text-transparent bg-[linear-gradient(90deg,var(--brand-accent)_0%,rgb(255,255,255)_200%)] bgj-[length:200%_auto] bg-clip-text [-webkit-background-clip:text] [-webkit-text-fill-color:transparent] border border-[rgba(var(--brand-accent-rgb),0.4)] shadow-[0_0_10px_rgba(var(--brand-accent-rgb),0.1)] animate-shine-green"
                           : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
                       }`}
                     >
@@ -291,7 +292,7 @@ export default function Header() {
                     </Link>
                   </li>
                 ))} 
-                <GlassButton onClick={() => { window.location.href="/resume"}} type="button" size="sm" intensity="subtle" className="relative isolate inline-flex items-center justify-center border-1 border-gray-400 rounded-full border border-white/60 dark:border-white/60 bg-black dark:bg-white/40 backdrop-blur-xl text-xs font-bold text-white dark:text-black hover:bg-black dark:hover:bg-white/75 transition-all duration-300 active:scale-95">
+                <GlassButton onClick={() => { router.push("/resume")}} type="button" size="sm" intensity="subtle" className="relative isolate inline-flex items-center justify-center border-1 border-gray-400 rounded-full border border-white/60 dark:border-white/60 bg-black dark:bg-white/40 backdrop-blur-xl text-xs font-bold text-white dark:text-black hover:bg-black dark:hover:bg-white/75 transition-all duration-300 active:scale-95">
                     Resume
                 </GlassButton>
               </ul>
@@ -360,7 +361,7 @@ export default function Header() {
                     }}
                     className={`flex py-2 px-3.5 justify-center rounded-xl text-sm font-bold transition-all ${
                       pathname === item.path
-                        ? " text-emerald-600 dark:text-emerald-400 font-extrabold"
+                        ? " text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] font-extrabold"
                         : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
                     }`}
                   >
@@ -368,7 +369,7 @@ export default function Header() {
                   </Link>
                 ))}
 
-                <GlassButton type="button" onClick={() => { window.location.href="/resume"; setIsDesktopMenuOpen(false);
+                <GlassButton type="button" onClick={() => { router.push("/resume"); setIsDesktopMenuOpen(false);
                       setIsHovered(false);}} size="sm" className="my-2 rounded-xl text-xs font-black text-center">
                     Resume
                 </GlassButton>

@@ -6,6 +6,8 @@ import Image from "next/image";
 import { LayoutTemplate, Camera, Palette, BadgeCheck } from "lucide-react";
 import { GlassButton } from "./ui/glass-button";
 
+import { BRAND_ACCENT_RGB } from "@/lib/theme-colors";
+
 export interface BentoCardProps {
   title?: string;
   description?: string;
@@ -32,7 +34,7 @@ export interface BentoProps {
 
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 300;
-const DEFAULT_GLOW_COLOR = "132, 0, 255";
+const DEFAULT_GLOW_COLOR = BRAND_ACCENT_RGB;
 const MOBILE_BREAKPOINT = 768;
 
 const brandImages = [
@@ -48,7 +50,7 @@ const frontendDevCard: BentoCardProps = {
   description:
     "I build responsive, high-performance interfaces using modern frameworks, with a strong focus on accessibility, clean architecture, and maintainable code.",
   label: "Superpower",
-  icon: <LayoutTemplate size={32} strokeWidth={1.5} className="text-cyan-500 dark:text-cyan-400" />,
+  icon: <LayoutTemplate size={32} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
   customContent: (
     <div className="w-full mt-4 flex items-center justify-center overflow-hidden rounded-2xl border-black/600 border-2 bg-transparent p-3 sm:p-5 h-72 sm:h-80 md:h-96 lg:h-[300px] relative border-black/10 group shadow-inner">
       <Image
@@ -69,7 +71,7 @@ const applicationLogicCard: BentoCardProps = {
   description:
     "I handle the rules, validations, and workflows that make an application behave correctly behind the scenes.",
   label: "Core",
-  icon: <Camera size={26} strokeWidth={1.5} className="text-pink-500 dark:text-pink-400" />,
+  icon: <Camera size={26} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
   isCompact: true,
 };
 
@@ -79,7 +81,7 @@ const performanceOptCard: BentoCardProps = {
   description:
     "I optimize load times, bundle sizes, and runtime performance to deliver fast, efficient experiences across devices and network conditions.",
   label: "Speed",
-  icon: <Palette size={26} strokeWidth={1.5} className="text-indigo-500 dark:text-indigo-400" />,
+  icon: <Palette size={26} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
   isCompact: true,
 };
 
@@ -89,14 +91,14 @@ const attentiveUICard: BentoCardProps = {
   description:
     "Like a deer alert to its surroundings, I craft interfaces that respond quickly to user actions and adapt seamlessly across devices, maintaining balance between performance, clarity, and smooth interaction.",
   label: "Craft",
-  icon: <BadgeCheck size={32} strokeWidth={1.5} className="text-emerald-500 dark:text-emerald-400" />,
+  icon: <BadgeCheck size={32} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
   customContent: (
     <div className="w-full mt-8 overflow-hidden rounded-2xl bg-gray-100/90 dark:bg-black/60 p-4 h-48 sm:h-56 md:h-64 relative border border-black/10 dark:border-white/10 shadow-inner flex items-center group">
       {/* Left Liquid Glass Fade Overlay */}
-      <div className="absolute left-0 top-0 bottom-0 w-1 sm:w-5 z-10 pointer-events-none bg-gradient-to-r from-gray-100 via-gray-100/80 to-transparent dark:from-[#120F17] dark:via-[#120F17]/80 dark:to-transparent backdrop-blur-[2px]" />
+      <div className="absolute left-0 top-0 bottom-0 w-1 sm:w-5 z-10 pointer-events-none bg-gradient-to-r from-gray-100 via-gray-100/80 to-transparent dark:from-[#181a1b] dark:via-[#181a1b]/80 dark:to-transparent backdrop-blur-[2px]" />
 
       {/* Right Liquid Glass Fade Overlay */}
-      <div className="absolute right-0 top-0 bottom-0 w-1 sm:w-5 z-10 pointer-events-none bg-gradient-to-l from-gray-100 via-gray-100/80 to-transparent dark:from-[#120F17] dark:via-[#120F17]/80 dark:to-transparent backdrop-blur-[2px]" />
+      <div className="absolute right-0 top-0 bottom-0 w-1 sm:w-5 z-10 pointer-events-none bg-gradient-to-l from-gray-100 via-gray-100/80 to-transparent dark:from-[#181a1b] dark:via-[#181a1b]/80 dark:to-transparent backdrop-blur-[2px]" />
 
       <div className="branding-track flex gap-4 items-center h-full">
         {[...brandImages, ...brandImages].map((img, i) => (
@@ -624,7 +626,7 @@ export default function MagicBento({
     const isCompact = card.isCompact;
     const baseClassName = `card flex flex-col justify-between relative ${
       isCompact ? "min-h-[160px] p-5" : "min-h-[260px] p-6 sm:p-7"
-    } w-full rounded-[24px] bg-white/90 dark:bg-[#120F17] text-gray-900 dark:text-white border-2 border-black/15 dark:border-white/20 shadow-sm dark:shadow-none hover:shadow-xl dark:hover:shadow-2xl transition-all duration-300 ease-in-out hover:-translate-y-1 ${
+    } w-full rounded-[24px] bg-white/90 dark:bg-[#181a1b] text-gray-900 dark:text-white border-2 border-black/15 dark:border-white/20 shadow-sm dark:shadow-none hover:shadow-xl dark:hover:shadow-2xl transition-all duration-300 ease-in-out hover:-translate-y-1 ${
       card.className || ""
     } ${enableBorderGlow ? "card--border-glow" : ""}`;
 

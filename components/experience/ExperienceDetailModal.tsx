@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -121,7 +121,7 @@ export function ExperienceDetailModal({
             {/* Reading Progress Indicator */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-neutral-200 dark:bg-neutral-800 z-50">
               <div
-                className="h-full bg-emerald-500 dark:bg-emerald-400 transition-all duration-150 ease-out"
+                className="h-full bg-[var(--brand-accent-dark)] dark:bg-[var(--brand-accent)] transition-all duration-150 ease-out"
                 style={{ width: `${scrollProgress}%` }}
               />
             </div>
@@ -164,12 +164,12 @@ export function ExperienceDetailModal({
                     <Calendar className="w-3.5 h-3.5" />
                     {experience.period}
                   </span>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span className="flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5" />
                     {experience.location}
                   </span>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span className="px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
                     {experience.duration}
                   </span>
@@ -229,7 +229,7 @@ export function ExperienceDetailModal({
 
               {/* What I Experienced */}
               <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-neutral-800">
-                <div className="flex items-center gap-2 text-xs font-outfit uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
+                <div className="flex items-center gap-2 text-xs font-outfit uppercase tracking-wider text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] font-semibold">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>What I Worked On & Learned</span>
                 </div>
@@ -316,7 +316,7 @@ export function ExperienceDetailModal({
                       </p>
                       {milestone.impact && (
                         <div className="text-xs text-amber-700 dark:text-amber-300 font-outfit bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-md border border-amber-200 dark:border-amber-900/40 inline-block mt-1">
-                          ✦ Impact: {milestone.impact}
+                          âœ¦ Impact: {milestone.impact}
                         </div>
                       )}
                     </div>
@@ -326,7 +326,7 @@ export function ExperienceDetailModal({
 
               {/* Key Takeaways */}
               <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-neutral-800">
-                <div className="flex items-center gap-2 text-xs font-outfit uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">
+                <div className="flex items-center gap-2 text-xs font-outfit uppercase tracking-wider text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] font-semibold">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Key Takeaways</span>
                 </div>
@@ -351,7 +351,7 @@ export function ExperienceDetailModal({
                   &ldquo;{experience.content.reflectionQuote}&rdquo;
                 </p>
                 <div className="text-[11px] font-outfit text-neutral-500">
-                  — Vashu Mandora • {experience.company}
+                  â€” Vashu Mandora â€¢ {experience.company}
                 </div>
               </div>
 

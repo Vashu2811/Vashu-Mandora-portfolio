@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Project } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { GlassButton } from "./ui/glass-button";
+import OwnershipBadge from "./OwnershipBadge";
 import { useState, useRef, useEffect } from "react";
 
 export default function ProjectCard({
@@ -95,6 +96,10 @@ export default function ProjectCard({
               <path opacity="0.5" d="M10.4088 17.8336C8.35853 15.7834 8.35853 12.4593 10.4088 10.409L11.823 8.99481C12.1159 8.70191 12.1159 8.22704 11.823 7.93415C11.5301 7.64125 11.0552 7.64125 10.7623 7.93415L9.34812 9.34836C6.71208 11.9844 6.71208 16.2583 9.34812 18.8943C11.9842 21.5303 16.258 21.5303 18.8941 18.8943L21.7225 16.0659C24.3585 13.4298 24.3585 9.15597 21.7225 6.51993C20.5004 5.29783 18.9245 4.6419 17.3249 4.55329C16.9113 4.53038 16.5575 4.84708 16.5346 5.26066C16.5117 5.67424 16.8284 6.02809 17.2419 6.051C18.4872 6.11998 19.7107 6.62946 20.6618 7.58059C22.7121 9.63085 22.7121 12.955 20.6618 15.0052L17.8334 17.8336C15.7832 19.8839 12.459 19.8839 10.4088 17.8336Z" fill="#1C274C" />
             </svg>
           </GlassButton>
+        </div>
+
+        <div className="mb-3">
+          <OwnershipBadge ownership={project.ownership} compact />
         </div>
 
         <h3 className="project-title-large">{project.title}</h3>

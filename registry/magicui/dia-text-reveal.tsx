@@ -12,8 +12,9 @@ import {
 } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { BRAND_ACCENT_GRADIENT } from "@/lib/theme-colors";
 
-const DEFAULT_COLORS = ["#22d3ee", "#818cf8", "#f472b6", "#34d399"];
+const DEFAULT_COLORS = BRAND_ACCENT_GRADIENT;
 const BAND_HALF = 17;
 const SWEEP_START = -BAND_HALF;
 const SWEEP_END = 100 + BAND_HALF;

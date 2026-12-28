@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { LayoutTemplate, Palette, Camera, BadgeCheck } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal";
+import { BRAND_ACCENT_RGB } from "@/lib/theme-colors";
 
 const MagicBento = dynamic(() => import("./MagicBento"), {
   ssr: false,
@@ -41,7 +42,6 @@ const SuperpowersSection = () => {
         >
           <DiaTextReveal
             text="My Superpowers"
-            colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]}
           />
         </h2>
         <div style={{ height: "1rem" }} />
@@ -66,7 +66,7 @@ const SuperpowersSection = () => {
           clickEffect
           spotlightRadius={500}
           particleCount={12}
-          glowColor="132, 0, 255"
+          glowColor={BRAND_ACCENT_RGB}
           disableAnimations={false}
         />
       </div>

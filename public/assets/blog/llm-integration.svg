@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g2" cx="52%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#181a1b"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#g2)"/>
+  <!-- Neural Graph Lines -->
+  <line x1="250" y1="210" x2="540" y2="338" stroke="url(#gold)" stroke-width="1.8" opacity="0.6"/>
+  <line x1="250" y1="338" x2="540" y2="338" stroke="url(#gold)" stroke-width="2.2" opacity="0.8"/>
+  <line x1="250" y1="466" x2="540" y2="338" stroke="url(#gold)" stroke-width="1.8" opacity="0.6"/>
+  <line x1="660" y1="338" x2="940" y2="230" stroke="url(#gold)" stroke-width="2" opacity="0.75"/>
+  <line x1="660" y1="338" x2="940" y2="446" stroke="url(#gold)" stroke-width="2" opacity="0.75"/>
+  <!-- Input Vector Blocks -->
+  <rect x="180" y="180" width="70" height="60" rx="14" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.6" stroke-width="1.5"/>
+  <rect x="180" y="308" width="70" height="60" rx="14" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.85" stroke-width="2"/>
+  <rect x="180" y="436" width="70" height="60" rx="14" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.6" stroke-width="1.5"/>
+  <!-- Central LLM Core -->
+  <circle cx="600" cy="338" r="96" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="600" cy="338" r="64" fill="url(#gold)" fill-opacity="0.12" stroke="url(#gold)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <polygon points="600,294 636,338 600,382 564,338" fill="url(#gold)" opacity="0.9"/>
+  <!-- Structured JSON Outputs -->
+  <rect x="910" y="185" width="140" height="90" rx="18" fill="#202325" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="932" y="212" width="72" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="932" y="236" width="96" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+  <rect x="910" y="400" width="140" height="90" rx="18" fill="#202325" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="932" y="427" width="84" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="932" y="451" width="68" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+</svg>

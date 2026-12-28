@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -36,7 +36,7 @@ export function ExperienceCardDesktop({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
+          <div className="flex items-center gap-1.5 text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] font-medium">
             <Calendar className="w-3.5 h-3.5" />
             <span>{experience.period}</span>
           </div>
@@ -63,7 +63,7 @@ export function ExperienceCardDesktop({
 
         {/* Role & Company */}
         <div>
-          <h3 className="font-outfit text-xl font-bold tracking-tight text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+          <h3 className="font-outfit text-xl font-bold tracking-tight text-neutral-900 dark:text-white group-hover:text-[var(--brand-accent-dark)] dark:group-hover:text-[var(--brand-accent)] transition-colors">
             {experience.role}
           </h3>
           <p className="text-sm font-semibold text-neutral-600 dark:text-neutral-300 mt-0.5">
@@ -79,7 +79,7 @@ export function ExperienceCardDesktop({
         <div className="space-y-1.5 pt-1">
           {experience.highlights.slice(0, 2).map((highlight, idx) => (
             <div key={idx} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] mt-0.5 flex-shrink-0" />
               <span className="line-clamp-1">{highlight}</span>
             </div>
           ))}
@@ -104,7 +104,7 @@ export function ExperienceCardDesktop({
           )}
         </div>
 
-        <div className="flex items-center gap-1.5 text-xs font-outfit text-emerald-600 dark:text-emerald-400 font-semibold group-hover:translate-x-0.5 transition-transform">
+        <div className="flex items-center gap-1.5 text-xs font-outfit text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] font-semibold group-hover:translate-x-0.5 transition-transform">
           <BookOpen className="w-3.5 h-3.5" />
           <span>Case Story</span>
           <ArrowUpRight className="w-3.5 h-3.5" />

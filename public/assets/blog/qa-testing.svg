@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="g4" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#181a1b"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#g4)"/>
+  <!-- Shield Frame -->
+  <path d="M600 135 L770 205 V345 C770 445 695 515 600 545 C505 515 430 445 430 345 V205 L600 135 Z" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M600 175 L735 230 V340 C735 418 675 474 600 500 C525 474 465 418 465 340 V230 L600 175 Z" fill="url(#gold)" fill-opacity="0.1" stroke="#EFBE8A" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Verification Checkmark -->
+  <path d="M542 342 L582 382 L662 296" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side Test Pass Pills -->
+  <rect x="200" y="250" width="160" height="48" rx="24" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.5"/>
+  <circle cx="228" cy="274" r="8" fill="#EFBE8A"/>
+  <rect x="248" y="269" width="88" height="10" rx="5" fill="#ffffff" opacity="0.35"/>
+  <rect x="840" y="370" width="160" height="48" rx="24" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.5"/>
+  <circle cx="868" cy="394" r="8" fill="#EFBE8A"/>
+  <rect x="888" y="389" width="88" height="10" rx="5" fill="#ffffff" opacity="0.35"/>
+</svg>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Calendar, Clock, FolderPen, Tag as TagIcon } from "lucide-react";
@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {article.tags.map((tag) => (
             <span
               key={tag.name}
-              className="inline-flex items-center gap-1 rounded-full border border-[#d4ff80]/30 bg-[#d4ff80]/10 px-3 py-1 text-xs font-bold text-neutral-600 dark:text-[#d4ff80]"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-accent)]/30 bg-[var(--brand-accent)]/10 px-3 py-1 text-xs font-bold text-neutral-600 dark:text-[var(--brand-accent)]"
             >
               <TagIcon className="size-3" />
               {tag.name}
@@ -83,12 +83,12 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           <div className="flex items-center gap-6 text-xs font-medium text-neutral-500 dark:text-neutral-400">
             <div className="flex items-center gap-1.5">
-              <Calendar className="size-4 text-neutral-600 dark:text-[#d4ff80]" />
+              <Calendar className="size-4 text-neutral-600 dark:text-[var(--brand-accent)]" />
               <span>{article.publishedAt}</span>
             </div>
             {article.readTime && (
               <div className="flex items-center gap-1.5">
-                <Clock className="size-4 text-neutral-600 dark:text-[#d4ff80]" />
+                <Clock className="size-4 text-neutral-600 dark:text-[var(--brand-accent)]" />
                 <span>{article.readTime}</span>
               </div>
             )}
@@ -117,8 +117,8 @@ export default async function BlogPostPage({ params }: PageProps) {
                   .replace(/### (.*)/g, '<h3 class="text-2xl font-bold font-outfit text-foreground mt-8 mb-3">$1</h3>')
                   .replace(/## (.*)/g, '<h2 class="text-3xl font-extrabold font-outfit text-foreground mt-10 mb-4">$1</h2>')
                   .replace(/# (.*)/g, '<h2 class="text-3xl font-extrabold font-outfit text-foreground mt-10 mb-4">$1</h2>')
-                  .replace(/```(?:typescript|tsx|python|javascript|bash|json|sql|css)?([\s\S]*?)```/g, '<pre class="bg-neutral-950 text-[#d4ff80] p-5 rounded-2xl overflow-x-auto my-6 text-sm font-mono border border-white/10 shadow-xl leading-relaxed whitespace-pre">$1</pre>')
-                  .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-neutral-200 dark:bg-neutral-800 text-xs font-mono font-semibold text-emerald-600 dark:text-[#d4ff80] border border-neutral-300 dark:border-neutral-700">$1</code>')
+                  .replace(/```(?:typescript|tsx|python|javascript|bash|json|sql|css)?([\s\S]*?)```/g, '<pre class="bg-neutral-950 text-[var(--brand-accent)] p-5 rounded-2xl overflow-x-auto my-6 text-sm font-mono border border-white/10 shadow-xl leading-relaxed whitespace-pre">$1</pre>')
+                  .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-neutral-200 dark:bg-neutral-800 text-xs font-mono font-semibold text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] border border-neutral-300 dark:border-neutral-700">$1</code>')
                   .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-foreground">$1</strong>')
                   .replace(/- (.*)/g, '<li class="ml-6 list-disc text-neutral-700 dark:text-neutral-300 my-1.5 leading-relaxed">$1</li>')
                   .replace(/\n\n/g, '</p><p class="mt-4">'),
@@ -148,7 +148,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {relatedArticles.length > 0 && (
           <section className="mt-20 border-t border-black/10 dark:border-white/10 pt-12">
             <h3 className="text-2xl font-extrabold font-outfit text-foreground mb-8 flex items-center gap-2">
-              <FolderPen className="size-5 text-dark/50 dark:text-[#d4ff80]"/>
+              <FolderPen className="size-5 text-dark/50 dark:text-[var(--brand-accent)]"/>
               <span>More articles you might like</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

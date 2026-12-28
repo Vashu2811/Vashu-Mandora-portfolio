@@ -2,6 +2,7 @@
 
 import { Renderer, Program, Mesh, Color, Triangle, RenderTarget } from "ogl";
 import { useEffect, useRef, CSSProperties } from "react";
+import { BRAND_STRANDS_COLORS } from "@/lib/theme-colors";
 
 const MAX_STRANDS = 12;
 const MAX_COLORS = 8;
@@ -206,7 +207,7 @@ const buildPalette = (colors: string[]): number[][] => {
 };
 
 export default function Strands({
-  colors = ["#FF4242", "#7C3AED", "#06B6D4", "#EAB308"],
+  colors = BRAND_STRANDS_COLORS,
   count = 3,
   speed = 0.5,
   amplitude = 1,
@@ -296,172 +297,207 @@ export default function Strands({
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: true,
-    });
-    const gl = renderer.gl;
-    gl.clearColor(0, 0, 0, 0);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.canvas.style.backgroundColor = "transparent";
+    // Creating the WebGL context and compiling both shader programs is slow
+    // enough to hold up the page when done as it mounts. So it waits until the
+    // strands are near the viewport and the browser has a free moment.
+    const setup = () => {
+      const renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: true,
+      });
+      const gl = renderer.gl;
+      gl.clearColor(0, 0, 0, 0);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.canvas.style.backgroundColor = "transparent";
 
-    const geometry = new Triangle(gl);
-    if (geometry.attributes.uv) {
-      delete geometry.attributes.uv;
-    }
+      const geometry = new Triangle(gl);
+      if (geometry.attributes.uv) {
+        delete geometry.attributes.uv;
+      }
 
-    const program = new Program(gl, {
-      vertex: VERT,
-      fragment: FRAG,
-      uniforms: {
-        uTime: { value: 0 },
-        uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
-        uColors: { value: buildPalette(propsRef.current.colors) },
-        uColorCount: {
-          value: Math.min(propsRef.current.colors.length, MAX_COLORS),
+      const program = new Program(gl, {
+        vertex: VERT,
+        fragment: FRAG,
+        uniforms: {
+          uTime: { value: 0 },
+          uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
+          uColors: { value: buildPalette(propsRef.current.colors) },
+          uColorCount: {
+            value: Math.min(propsRef.current.colors.length, MAX_COLORS),
+          },
+          uStrandCount: { value: Math.min(propsRef.current.count, MAX_STRANDS) },
+          uSpeed: { value: speed },
+          uAmplitude: { value: amplitude },
+          uWaviness: { value: waviness },
+          uThickness: { value: thickness },
+          uGlow: { value: glow },
+          uTaper: { value: taper },
+          uSpread: { value: spread },
+          uHueShift: { value: hueShift },
+          uIntensity: { value: intensity },
+          uOpacity: { value: opacity },
+          uScale: { value: scale },
+          uSaturation: { value: saturation },
         },
-        uStrandCount: { value: Math.min(propsRef.current.count, MAX_STRANDS) },
-        uSpeed: { value: speed },
-        uAmplitude: { value: amplitude },
-        uWaviness: { value: waviness },
-        uThickness: { value: thickness },
-        uGlow: { value: glow },
-        uTaper: { value: taper },
-        uSpread: { value: spread },
-        uHueShift: { value: hueShift },
-        uIntensity: { value: intensity },
-        uOpacity: { value: opacity },
-        uScale: { value: scale },
-        uSaturation: { value: saturation },
-      },
-    });
+      });
 
-    const mesh = new Mesh(gl, { geometry, program });
+      const mesh = new Mesh(gl, { geometry, program });
 
-    const renderTarget = new RenderTarget(gl, {
-      width: ctn.offsetWidth,
-      height: ctn.offsetHeight,
-    });
+      const renderTarget = new RenderTarget(gl, {
+        width: ctn.offsetWidth,
+        height: ctn.offsetHeight,
+      });
 
-    const glassProgram = new Program(gl, {
-      vertex: VERT,
-      fragment: GLASS_FRAG,
-      uniforms: {
-        uScene: { value: renderTarget.texture },
-        uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
-        uRadius: { value: 0.46 * glassSize },
-        uRefraction: { value: refraction },
-        uDispersion: { value: dispersion },
-      },
-    });
-    const glassMesh = new Mesh(gl, { geometry, program: glassProgram });
+      const glassProgram = new Program(gl, {
+        vertex: VERT,
+        fragment: GLASS_FRAG,
+        uniforms: {
+          uScene: { value: renderTarget.texture },
+          uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
+          uRadius: { value: 0.46 * glassSize },
+          uRefraction: { value: refraction },
+          uDispersion: { value: dispersion },
+        },
+      });
+      const glassMesh = new Mesh(gl, { geometry, program: glassProgram });
 
-    ctn.appendChild(gl.canvas);
+      ctn.appendChild(gl.canvas);
 
-    function resize() {
-      if (!ctn) return;
-      const width = ctn.offsetWidth;
-      const height = ctn.offsetHeight;
-      renderer.setSize(width, height);
-      program.uniforms.uResolution.value = [width, height];
-      renderTarget.setSize(width, height);
-      glassProgram.uniforms.uResolution.value = [width, height];
-    }
-    window.addEventListener("resize", resize);
-    resize();
+      function resize() {
+        if (!ctn) return;
+        const width = ctn.offsetWidth;
+        const height = ctn.offsetHeight;
+        renderer.setSize(width, height);
+        program.uniforms.uResolution.value = [width, height];
+        renderTarget.setSize(width, height);
+        glassProgram.uniforms.uResolution.value = [width, height];
+      }
+      window.addEventListener("resize", resize);
+      resize();
 
-    let animateId = 0;
-    let isVisible = true;
+      let animateId = 0;
+      let isVisible = true;
 
-    const startAnimation = () => {
-      if (!animateId) {
+      const startAnimation = () => {
+        if (!animateId) {
+          animateId = requestAnimationFrame(update);
+        }
+      };
+
+      const stopAnimation = () => {
+        if (animateId) {
+          cancelAnimationFrame(animateId);
+          animateId = 0;
+        }
+      };
+
+      const update = (t: number) => {
+        if (!isVisible) {
+          animateId = 0;
+          return;
+        }
         animateId = requestAnimationFrame(update);
-      }
-    };
+        const current = propsRef.current;
+        program.uniforms.uTime.value = t * 0.001;
+        program.uniforms.uColors.value = buildPalette(current.colors);
+        program.uniforms.uColorCount.value = Math.min(
+          current.colors.length,
+          MAX_COLORS
+        );
+        program.uniforms.uStrandCount.value = Math.min(
+          Math.max(Math.round(current.count), 1),
+          MAX_STRANDS
+        );
+        program.uniforms.uSpeed.value = current.speed;
+        program.uniforms.uAmplitude.value = current.amplitude;
+        program.uniforms.uWaviness.value = current.waviness;
+        program.uniforms.uThickness.value = current.thickness;
+        program.uniforms.uGlow.value = current.glow;
+        program.uniforms.uTaper.value = current.taper;
+        program.uniforms.uSpread.value = current.spread;
+        program.uniforms.uHueShift.value = current.hueShift;
+        program.uniforms.uIntensity.value = current.intensity;
+        program.uniforms.uOpacity.value = current.opacity;
+        program.uniforms.uScale.value = current.scale;
+        program.uniforms.uSaturation.value = current.saturation;
 
-    const stopAnimation = () => {
-      if (animateId) {
-        cancelAnimationFrame(animateId);
-        animateId = 0;
-      }
-    };
-
-    const update = (t: number) => {
-      if (!isVisible) {
-        animateId = 0;
-        return;
-      }
-      animateId = requestAnimationFrame(update);
-      const current = propsRef.current;
-      program.uniforms.uTime.value = t * 0.001;
-      program.uniforms.uColors.value = buildPalette(current.colors);
-      program.uniforms.uColorCount.value = Math.min(
-        current.colors.length,
-        MAX_COLORS
-      );
-      program.uniforms.uStrandCount.value = Math.min(
-        Math.max(Math.round(current.count), 1),
-        MAX_STRANDS
-      );
-      program.uniforms.uSpeed.value = current.speed;
-      program.uniforms.uAmplitude.value = current.amplitude;
-      program.uniforms.uWaviness.value = current.waviness;
-      program.uniforms.uThickness.value = current.thickness;
-      program.uniforms.uGlow.value = current.glow;
-      program.uniforms.uTaper.value = current.taper;
-      program.uniforms.uSpread.value = current.spread;
-      program.uniforms.uHueShift.value = current.hueShift;
-      program.uniforms.uIntensity.value = current.intensity;
-      program.uniforms.uOpacity.value = current.opacity;
-      program.uniforms.uScale.value = current.scale;
-      program.uniforms.uSaturation.value = current.saturation;
-
-      if (current.glass) {
-        renderer.render({ scene: mesh, target: renderTarget });
-        glassProgram.uniforms.uScene.value = renderTarget.texture;
-        glassProgram.uniforms.uRefraction.value = current.refraction;
-        glassProgram.uniforms.uDispersion.value = current.dispersion;
-        glassProgram.uniforms.uRadius.value = 0.46 * current.glassSize;
-        renderer.render({ scene: glassMesh });
-      } else {
-        renderer.render({ scene: mesh });
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry?.isIntersecting && !document.hidden;
-        if (isVisible) {
-          startAnimation();
+        if (current.glass) {
+          renderer.render({ scene: mesh, target: renderTarget });
+          glassProgram.uniforms.uScene.value = renderTarget.texture;
+          glassProgram.uniforms.uRefraction.value = current.refraction;
+          glassProgram.uniforms.uDispersion.value = current.dispersion;
+          glassProgram.uniforms.uRadius.value = 0.46 * current.glassSize;
+          renderer.render({ scene: glassMesh });
         } else {
+          renderer.render({ scene: mesh });
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry?.isIntersecting && !document.hidden;
+          if (isVisible) {
+            startAnimation();
+          } else {
+            stopAnimation();
+          }
+        },
+        { threshold: 0 }
+      );
+      observer.observe(ctn);
+
+      const handleVisibility = () => {
+        if (document.hidden) {
+          isVisible = false;
           stopAnimation();
         }
-      },
-      { threshold: 0 }
-    );
-    observer.observe(ctn);
+      };
+      document.addEventListener("visibilitychange", handleVisibility);
 
-    const handleVisibility = () => {
-      if (document.hidden) {
-        isVisible = false;
+      startAnimation();
+
+      return () => {
         stopAnimation();
-      }
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", handleVisibility);
+        window.removeEventListener("resize", resize);
+        if (ctn && gl.canvas.parentNode === ctn) {
+          ctn.removeChild(gl.canvas);
+        }
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      };
     };
-    document.addEventListener("visibilitychange", handleVisibility);
 
-    startAnimation();
+    let teardown: (() => void) | undefined;
+    let cancelWait: (() => void) | undefined;
+
+    const whenIdle = (run: () => void) => {
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(run, { timeout: 500 });
+        return () => window.cancelIdleCallback(id);
+      }
+      const id = window.setTimeout(run, 120);
+      return () => window.clearTimeout(id);
+    };
+
+    const gate = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        gate.disconnect();
+        cancelWait = whenIdle(() => {
+          teardown = setup();
+        });
+      },
+      { rootMargin: "200px" }
+    );
+    gate.observe(ctn);
 
     return () => {
-      stopAnimation();
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", handleVisibility);
-      window.removeEventListener("resize", resize);
-      if (ctn && gl.canvas.parentNode === ctn) {
-        ctn.removeChild(gl.canvas);
-      }
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      gate.disconnect();
+      cancelWait?.();
+      teardown?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

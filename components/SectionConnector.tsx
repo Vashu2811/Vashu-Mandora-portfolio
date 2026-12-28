@@ -16,7 +16,8 @@ interface SectionConnectorProps {
   className?: string;
 }
 
-const PATH_CONFIGS: Record<SectionConnectorVariant, { normal: string; inverted: string }> = {
+/** Curve geometry, shared with the contact page's entrance arrow. */
+export const PATH_CONFIGS: Record<SectionConnectorVariant, { normal: string; inverted: string }> = {
   "center-to-center": {
     normal: "M 500 0 C 920 130, 920 270, 500 340 C 80 410, 500 600, 500 680",
     inverted: "M 500 680 C 500 600, 80 410, 500 340 C 920 270, 920 130, 500 0",
@@ -34,6 +35,9 @@ const PATH_CONFIGS: Record<SectionConnectorVariant, { normal: string; inverted: 
     inverted: "M 500 680 C 500 580, 880 480, 480 360 C 80 240, 80 140, 80 0",
   },
 };
+
+/** Arrowhead outline; its tip sits at the origin and it points along +y. */
+export const ARROW_HEAD_PATH = "M 0 0 L -10 -22 L -3 -19 L 0 -20 L 3 -19 L 10 -22 Z";
 
 export default function SectionConnector({
   nextSectionId,
@@ -158,7 +162,7 @@ export default function SectionConnector({
           style={{ opacity: 0 }}
         >
           <path
-            d="M 0 0 L -10 -22 L -3 -19 L 0 -20 L 3 -19 L 10 -22 Z"
+            d={ARROW_HEAD_PATH}
             strokeWidth="2"
             strokeLinejoin="miter"
           />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check } from "lucide-react";
@@ -63,7 +63,7 @@ export function Select<T extends { id: string; label: string }>({
         onClick={() => setIsOpen((prev) => !prev)}
         style={isDark ? { border: "0.08rem solid rgba(255, 255, 255, 0.1)" } : { border: "0.08rem solid rgba(229, 229, 229, 0.9)" } }
         className={cx(
-          "flex w-full items-center justify-between gap-2 rounded-xl bg-white/80 dark:bg-neutral-900/80 px-4 py-2.5 text-sm font-medium text-neutral-800 dark:text-neutral-100 shadow-sm backdrop-blur-md transition-all duration-200 hover:border-neutral-400 dark:hover:border-neutral-600 focus:outline-none focus:ring-2 focus:ring-[#d4ff80]/50",
+          "flex w-full items-center justify-between gap-2 rounded-xl bg-white/80 dark:bg-neutral-900/80 px-4 py-2.5 text-sm font-medium text-neutral-800 dark:text-neutral-100 shadow-sm backdrop-blur-md transition-all duration-200 hover:border-neutral-400 dark:hover:border-neutral-600 focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]/50",
           size === "sm" && "px-3 py-1.5 text-xs",
           size === "lg" && "px-5 py-3 text-base"
         )}
@@ -72,7 +72,7 @@ export function Select<T extends { id: string; label: string }>({
         <ChevronDown
           className={cx(
             "size-4 text-neutral-400 transition-transform duration-200",
-            isOpen && "rotate-180 text-[#000000] dark:text-[#d4ff80]"
+            isOpen && "rotate-180 text-[#000000] dark:text-[var(--brand-accent)]"
           )}
         />
       </button>
@@ -94,12 +94,12 @@ export function Select<T extends { id: string; label: string }>({
                   className={cx(
                     "flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors duration-150",
                     isSelected
-                      ? "bg-[#d4ff80]/90 dark:bg-[#d4ff80]/30 text-[#000000] dark:text-[#d4ff80] font-extrabold"
+                      ? "bg-[var(--brand-accent)]/90 dark:bg-[var(--brand-accent)]/30 text-[#000000] dark:text-[var(--brand-accent)] font-extrabold"
                       : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                   )}
                 >
                   <span className="truncate">{item.label}</span>
-                  {isSelected && <Check className="size-4 shrink-0 text-[#000000] dark:text-[#d4ff80]" />}
+                  {isSelected && <Check className="size-4 shrink-0 text-[#000000] dark:text-[var(--brand-accent)]" />}
                 </button>
               );
             })}

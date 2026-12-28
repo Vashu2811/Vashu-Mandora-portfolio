@@ -16,9 +16,12 @@ const nextConfig: NextConfig = {
     ],
   },
   images: {
+    dangerouslyAllowSVG: true,
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // 2560 and 3840 let the 4K project screenshots stay sharp when the
+    // showcase zooms into them on large or high-density screens.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2560, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {

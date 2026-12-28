@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { createContext, useContext } from "react";
 import { cx } from "@/utils/cx";
@@ -76,13 +76,13 @@ export const TabList: React.FC<TabListProps> = ({
             className={cx(
               "relative whitespace-nowrap px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none rounded-lg",
               isActive
-                ? "text-neutral-900 font-extrabold dark:text-[#d4ff80]"
+                ? "text-neutral-900 font-extrabold dark:text-[var(--brand-accent)]"
                 : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200"
             )}
           >
             {tab.label}
             {isActive && type === "underline" && (
-              <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-neutral-900 dark:bg-[#d4ff80] dark:shadow-[0_0_12px_rgba(212,255,128,0.6)]" />
+              <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-neutral-900 dark:bg-[var(--brand-accent)] dark:shadow-[0_0_12px_rgba(var(--brand-accent-rgb),0.6)]" />
             )}
           </button>
         );

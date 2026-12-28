@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { MousePointer2, List, PenTool, Rocket, Smile } from "lucide-react";
@@ -32,7 +32,7 @@ const steps = [
   {
     id: 4,
     title: "Ship, Measure, Optimize",
-    desc: "We launch with intent, track real usage, and refine continuously. The product evolves based on data—not opinions.",
+    desc: "We launch with intent, track real usage, and refine continuously. The product evolves based on dataâ€”not opinions.",
     icon: <Rocket size={32} strokeWidth={1.5} />,
   },
 ];
@@ -50,7 +50,6 @@ const ProcessSection = () => {
         >
           <DiaTextReveal
             text="How I Build With Purpose"
-            colors={["#22d3ee", "#818cf8", "#f472b6", "#34d399"]}
           />
         </h2>
         <p
@@ -91,7 +90,7 @@ const ProcessSection = () => {
               className="cta-text"
               style={isMobile ? { fontSize: "12px" } : undefined}
             >
-              You don’t hand off work. We move together.
+              You donâ€™t hand off work. We move together.
             </div>
             <div
               className="cta-subtext"
@@ -106,7 +105,6 @@ const ProcessSection = () => {
         <GlassButton size="default">
              <div className="absolute inset-x-0 -top-20 -bottom-20 pointer-events-none z-[-5] flex items-center justify-center overflow-hidden">
                                 <Strands
-                                  colors={["#F97316", "#7C3AED", "#06B6D4"]}
                                   count={5}
                                   speed={0.5}
                                   amplitude={0.9}
