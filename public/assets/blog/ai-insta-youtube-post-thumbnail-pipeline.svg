@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- One topic in, AI drafts the assets -->
+  <rect x="96" y="296" width="160" height="84" rx="20" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.6" stroke-width="1.6"/>
+  <rect x="116" y="318" width="84" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="116" y="338" width="120" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="116" y="354" width="70" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <path d="M256 338 H296" stroke="#EFBE8A" stroke-width="2" opacity="0.8" stroke-linecap="round"/>
+  <circle cx="330" cy="338" r="34" fill="#202325" stroke="url(#gold)" stroke-width="2.2"/>
+  <path d="M330 321 Q333.4 334.6 347 338 Q333.4 341.4 330 355 Q326.6 341.4 313 338 Q326.6 334.6 330 321 Z" fill="url(#gold)"/>
+  <path d="M364 338 H396" stroke="#EFBE8A" stroke-width="2" opacity="0.9" stroke-linecap="round" marker-end="url(#arr)"/>
+  <!-- Video thumbnail with hook text and CTR -->
+  <rect x="404" y="164" width="392" height="232" rx="22" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="420" y="180" width="360" height="200" rx="12" fill="url(#gold)" fill-opacity="0.1"/>
+  <circle cx="600" cy="262" r="40" fill="#181a1b" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M588 242 L622 262 L588 282 Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="440" y="328" width="176" height="16" rx="8" fill="#EFBE8A"/>
+  <rect x="440" y="352" width="112" height="12" rx="6" fill="#ffffff" opacity="0.45"/>
+  <rect x="664" y="194" width="106" height="32" rx="16" fill="url(#gold)"/>
+  <text x="717" y="215" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#181a1b">8.4% CTR</text>
+  <!-- A/B thumbnail variants -->
+  <rect x="432" y="420" width="160" height="92" rx="16" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="452" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" text-anchor="start" fill="#ffffff" opacity="0.5">A</text>
+  <rect x="452" y="466" width="90" height="10" rx="5" fill="#ffffff" opacity="0.2"/>
+  <rect x="452" y="484" width="60" height="8" rx="4" fill="#ffffff" opacity="0.14"/>
+  <rect x="608" y="420" width="160" height="92" rx="16" fill="#202325" stroke="url(#gold)" stroke-width="2"/>
+  <text x="628" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" text-anchor="start" fill="#EFBE8A">B</text>
+  <rect x="628" y="466" width="96" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="628" y="484" width="64" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <path d="M737.1 442 l3.5 3.5 l7 -7.699999999999999" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Carousel slides -->
+  <path d="M796 300 H864" stroke="#EFBE8A" stroke-width="2" stroke-dasharray="5 6" opacity="0.75" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="912" y="214" width="164" height="206" rx="20" fill="#1b1d1f" stroke="#EFBE8A" stroke-opacity="0.45" stroke-width="1.6" transform="rotate(7 994 317)"/>
+  <rect x="872" y="208" width="164" height="206" rx="20" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="888" y="224" width="132" height="92" rx="12" fill="url(#gold)" fill-opacity="0.14" stroke="#EFBE8A" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="888" y="332" width="96" height="11" rx="5.5" fill="#EFBE8A"/>
+  <rect x="888" y="352" width="132" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="888" y="368" width="88" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <text x="1020" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" text-anchor="end" fill="#ffffff" opacity="0.45">1/6</text>
+  <circle cx="914" cy="446" r="5" fill="#EFBE8A"/>
+  <circle cx="930" cy="446" r="4" fill="#ffffff" opacity="0.25"/>
+  <circle cx="946" cy="446" r="4" fill="#ffffff" opacity="0.25"/>
+  <circle cx="962" cy="446" r="4" fill="#ffffff" opacity="0.25"/>
+  <circle cx="978" cy="446" r="4" fill="#ffffff" opacity="0.25"/>
+  <circle cx="994" cy="446" r="4" fill="#ffffff" opacity="0.25"/>
+</svg>

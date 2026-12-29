@@ -9,6 +9,8 @@
   --brand-accent-dark: #C89258;
   --brand-accent-rgb: 239, 190, 138;
   --brand-accent-surface: #2e2419;
+  /* Accent for small text: dark enough to read on white, plain accent on dark */
+  --brand-accent-ink: #8a5a24;
   --foreground: #0e1012;
   --primary: var(--brand-accent);
   --accent-green: var(--brand-accent);
@@ -35,6 +37,7 @@
 
 [data-theme="dark"] {
   --background: #181a1b;
+  --brand-accent-ink: var(--brand-accent);
   --foreground: rgb(222, 219, 215);
   --primary: var(--brand-accent);
   --accent-green: var(--brand-accent);

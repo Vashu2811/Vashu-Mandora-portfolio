@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- Element tweening along a path -->
+  <path d="M100 520 C170 420, 250 340, 392 300" stroke="#EFBE8A" stroke-width="1.6" stroke-dasharray="4 8" opacity="0.4" stroke-linecap="round"/>
+  <rect x="96" y="444" width="50" height="50" rx="12" fill="#EFBE8A" opacity="0.14" transform="rotate(-18 121 469)"/>
+  <rect x="154" y="388" width="56" height="56" rx="13" fill="#EFBE8A" opacity="0.28" transform="rotate(-12 182 416)"/>
+  <rect x="220" y="336" width="64" height="64" rx="15" fill="#EFBE8A" opacity="0.5" transform="rotate(-6 252 368)"/>
+  <rect x="296" y="278" width="76" height="76" rx="18" fill="url(#gold)"/>
+  <!-- Easing curve editor -->
+  <rect x="410" y="178" width="380" height="320" rx="24" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M450 458 H750 M450 458 V218" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M450 398 H750 M450 338 H750 M450 278 H750 M525 458 V218 M600 458 V218 M675 458 V218 M750 458 V218 M450 218 H750" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <path d="M450 458 L498 218 M750 218 L560 218" stroke="#EFBE8A" stroke-width="1.6" opacity="0.55"/>
+  <path d="M450 458 C498 218, 560 218, 750 218" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="498" cy="218" r="9" fill="#181a1b" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="560" cy="218" r="9" fill="#181a1b" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="443" y="451" width="14" height="14" rx="3" fill="#EFBE8A"/>
+  <rect x="743" y="211" width="14" height="14" rx="3" fill="#EFBE8A"/>
+  <rect x="676" y="150" width="140" height="46" rx="23" fill="url(#gold)"/>
+  <text x="746" y="180" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#181a1b">60 FPS</text>
+  <!-- Timeline with keyframes -->
+  <path d="M840 270 H1096 M840 338 H1096 M840 406 H1096" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round"/>
+  <rect x="860" y="266" width="104" height="8" rx="4" fill="#EFBE8A" opacity="0.45"/>
+  <path d="M860 260 L870 270 L860 280 L850 270 Z" fill="#EFBE8A"/>
+  <path d="M964 260 L974 270 L964 280 L954 270 Z" fill="#EFBE8A"/>
+  <rect x="906" y="334" width="140" height="8" rx="4" fill="#EFBE8A" opacity="0.45"/>
+  <path d="M906 328 L916 338 L906 348 L896 338 Z" fill="#EFBE8A"/>
+  <path d="M1046 328 L1056 338 L1046 348 L1036 338 Z" fill="#EFBE8A"/>
+  <rect x="876" y="402" width="196" height="8" rx="4" fill="#EFBE8A" opacity="0.45"/>
+  <path d="M876 396 L886 406 L876 416 L866 406 Z" fill="#EFBE8A"/>
+  <path d="M940 396 L950 406 L940 416 L930 406 Z" fill="#EFBE8A" opacity="0.7"/>
+  <path d="M1072 396 L1082 406 L1072 416 L1062 406 Z" fill="#EFBE8A"/>
+  <path d="M990 236 V446" stroke="#F7D7B2" stroke-width="2"/>
+  <path d="M980 224 H1000 L990 240 Z" fill="#F7D7B2"/>
+</svg>

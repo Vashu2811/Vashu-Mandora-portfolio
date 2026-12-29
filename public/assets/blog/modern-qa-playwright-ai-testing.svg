@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g transform="translate(0 -22)">
+  <text x="270" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.4">768</text>
+  <text x="600" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.4">1440</text>
+  <text x="935" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.4">390</text>
+  <!-- Tablet viewport -->
+  <rect x="190" y="230" width="160" height="222" rx="18" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="208" y="252" width="70" height="10" rx="5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="208" y="274" width="124" height="70" rx="10" fill="url(#gold)" fill-opacity="0.12" stroke="#EFBE8A" stroke-opacity="0.4" stroke-width="1.4"/>
+  <rect x="208" y="358" width="124" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="208" y="374" width="90" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="208" y="390" width="108" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <circle cx="350" cy="452" r="20" fill="url(#gold)" stroke="#181a1b" stroke-width="4"/>
+  <path d="M343.9 452 l4 4 l8 -8.8" stroke="#181a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Desktop viewport -->
+  <rect x="400" y="184" width="400" height="286" rx="22" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M400 232 H800" stroke="#EFBE8A" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="428" cy="208" r="5" fill="#EFBE8A" opacity="0.9"/>
+  <circle cx="448" cy="208" r="5" fill="#ffffff" opacity="0.25"/>
+  <circle cx="468" cy="208" r="5" fill="#ffffff" opacity="0.25"/>
+  <rect x="500" y="198" width="200" height="20" rx="10" fill="#ffffff" opacity="0.07"/>
+  <rect x="420" y="250" width="360" height="86" rx="12" fill="url(#gold)" fill-opacity="0.12" stroke="#EFBE8A" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="438" y="270" width="140" height="12" rx="6" fill="#EFBE8A"/>
+  <rect x="438" y="294" width="220" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+  <rect x="438" y="310" width="170" height="8" rx="4" fill="#ffffff" opacity="0.18"/>
+  <rect x="420" y="352" width="112" height="98" rx="12" fill="#1b1d1f" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="434" y="370" width="50" height="9" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="434" y="390" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="434" y="406" width="60" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="544" y="352" width="112" height="98" rx="12" fill="#1b1d1f" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="558" y="370" width="50" height="9" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="558" y="390" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="558" y="406" width="60" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="668" y="352" width="112" height="98" rx="12" fill="#1b1d1f" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="682" y="370" width="50" height="9" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="682" y="390" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="682" y="406" width="60" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <circle cx="800" cy="470" r="26" fill="url(#gold)" stroke="#181a1b" stroke-width="4"/>
+  <path d="M792.15 470 l5.25 5.25 l10.5 -11.55" stroke="#181a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mobile viewport -->
+  <rect x="880" y="250" width="110" height="202" rx="20" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="918" y="264" width="34" height="5" rx="2.5" fill="#ffffff" opacity="0.25"/>
+  <rect x="896" y="288" width="60" height="10" rx="5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="896" y="308" width="78" height="56" rx="10" fill="url(#gold)" fill-opacity="0.12" stroke="#EFBE8A" stroke-opacity="0.4" stroke-width="1.4"/>
+  <rect x="896" y="378" width="78" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="896" y="394" width="54" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="896" y="410" width="66" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <circle cx="990" cy="452" r="20" fill="url(#gold)" stroke="#181a1b" stroke-width="4"/>
+  <path d="M983.9 452 l4 4 l8 -8.8" stroke="#181a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Largest Contentful Paint against its budget -->
+  <text x="386" y="541" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" text-anchor="end" fill="#EFBE8A">LCP</text>
+  <rect x="400" y="528" width="400" height="14" rx="7" fill="#ffffff" opacity="0.1"/>
+  <rect x="400" y="528" width="268" height="14" rx="7" fill="url(#gold)"/>
+  <path d="M720 516 V554" stroke="#F7D7B2" stroke-width="2" stroke-dasharray="3 4"/>
+  <text x="814" y="541" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" text-anchor="start" fill="#EFBE8A">2.1s</text>
+  <text x="720" y="578" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.45">2.5s budget</text>
+  </g>
+</svg>

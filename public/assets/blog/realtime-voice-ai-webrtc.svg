@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- Latency budget -->
+  <rect x="524" y="146" width="152" height="46" rx="23" fill="url(#gold)"/>
+  <text x="600" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" text-anchor="middle" fill="#181a1b">&lt;300 ms</text>
+  <!-- Full-duplex audio lanes -->
+  <rect x="344" y="283.1" width="9" height="9.8" rx="4.5" fill="#EFBE8A" opacity="0.6"/>
+  <rect x="365" y="278.5" width="9" height="19.1" rx="4.5" fill="#EFBE8A" opacity="0.6"/>
+  <rect x="386" y="275.8" width="9" height="24.4" rx="4.5" fill="#EFBE8A" opacity="0.6"/>
+  <rect x="407" y="280.5" width="9" height="15" rx="4.5" fill="#EFBE8A" opacity="0.6"/>
+  <rect x="428" y="277.7" width="9" height="20.6" rx="4.5" fill="#EFBE8A" opacity="0.6"/>
+  <rect x="449" y="271.8" width="9" height="32.5" rx="4.5" fill="#EFBE8A" opacity="0.6"/>
+  <rect x="470" y="276.8" width="9" height="22.4" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="491" y="278" width="9" height="20.1" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="512" y="268.2" width="9" height="39.6" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="533" y="272.8" width="9" height="30.5" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="554" y="277.2" width="9" height="21.6" rx="4.5" fill="#EFBE8A" opacity="0.7"/>
+  <rect x="575" y="258.7" width="9" height="58.6" rx="4.5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="596" y="254.6" width="9" height="66.9" rx="4.5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="617" y="268.9" width="9" height="38.3" rx="4.5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="638" y="276.8" width="9" height="22.4" rx="4.5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="659" y="262.5" width="9" height="51" rx="4.5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="680" y="265.1" width="9" height="45.9" rx="4.5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="701" y="279.3" width="9" height="17.4" rx="4.5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="722" y="276" width="9" height="24" rx="4.5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="743" y="274.5" width="9" height="27" rx="4.5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="764" y="282.5" width="9" height="11" rx="4.5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="785" y="277.2" width="9" height="21.6" rx="4.5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="806" y="275.9" width="9" height="24.3" rx="4.5" fill="#EFBE8A" opacity="1"/>
+  <rect x="827" y="280.5" width="9" height="15.1" rx="4.5" fill="#EFBE8A" opacity="1"/>
+  <rect x="848" y="283.9" width="9" height="8.3" rx="4.5" fill="#EFBE8A" opacity="1"/>
+  <path d="M344 232 H846" stroke="#EFBE8A" stroke-width="1.5" stroke-dasharray="3 8" opacity="0.35" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="344" y="387.2" width="9" height="9.7" rx="4.5" fill="#F7D7B2" opacity="0.7"/>
+  <rect x="365" y="387.2" width="9" height="9.6" rx="4.5" fill="#F7D7B2" opacity="0.7"/>
+  <rect x="386" y="380.8" width="9" height="22.5" rx="4.5" fill="#F7D7B2" opacity="0.7"/>
+  <rect x="407" y="375.4" width="9" height="33.2" rx="4.5" fill="#F7D7B2" opacity="0.7"/>
+  <rect x="428" y="378.8" width="9" height="26.4" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="449" y="384.5" width="9" height="15" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="470" y="371.4" width="9" height="41.3" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="491" y="368.9" width="9" height="46.2" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="512" y="380.3" width="9" height="23.5" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="533" y="379.7" width="9" height="24.6" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="554" y="373.1" width="9" height="37.8" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="575" y="382.7" width="9" height="18.7" rx="4.5" fill="#F7D7B2" opacity="0.6"/>
+  <rect x="596" y="374.9" width="9" height="34.2" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="617" y="363.2" width="9" height="57.7" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="638" y="368.6" width="9" height="46.8" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="659" y="388" width="9" height="8.1" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="680" y="369.2" width="9" height="45.7" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="701" y="363.9" width="9" height="56.3" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="722" y="373.6" width="9" height="36.9" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="743" y="387.7" width="9" height="8.6" rx="4.5" fill="#F7D7B2" opacity="0.5"/>
+  <rect x="764" y="379.6" width="9" height="24.8" rx="4.5" fill="#F7D7B2" opacity="0.4"/>
+  <rect x="785" y="381.6" width="9" height="20.9" rx="4.5" fill="#F7D7B2" opacity="0.4"/>
+  <rect x="806" y="387.9" width="9" height="8.2" rx="4.5" fill="#F7D7B2" opacity="0.4"/>
+  <rect x="827" y="385.1" width="9" height="13.9" rx="4.5" fill="#F7D7B2" opacity="0.4"/>
+  <rect x="848" y="386.8" width="9" height="10.4" rx="4.5" fill="#F7D7B2" opacity="0.4"/>
+  <path d="M856 448 H354" stroke="#EFBE8A" stroke-width="1.5" stroke-dasharray="3 8" opacity="0.35" stroke-linecap="round" marker-end="url(#arr)"/>
+  <!-- Speaker -->
+  <circle cx="220" cy="340" r="74" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="205" y="298" width="30" height="52" rx="15" fill="url(#gold)"/>
+  <path d="M192 338 a28 28 0 0 0 56 0" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M220 366 V382 M204 382 H236" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Voice model -->
+  <circle cx="980" cy="340" r="74" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="980" cy="340" r="54" stroke="url(#gold)" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.7"/>
+  <path d="M974 316 Q980 340 1004 346 Q980 352 974 376 Q968 352 944 346 Q968 340 974 316 Z" fill="url(#gold)"/>
+  <path d="M1006 303 Q1008.2 311.8 1017 314 Q1008.2 316.2 1006 325 Q1003.8 316.2 995 314 Q1003.8 311.8 1006 303 Z" fill="#F7D7B2"/>
+  <!-- Transport -->
+  <rect x="540" y="488" width="120" height="38" rx="19" fill="#181a1b" stroke="#EFBE8A" stroke-opacity="0.6" stroke-width="1.6"/>
+  <text x="600" y="513" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" text-anchor="middle" fill="#EFBE8A">WebRTC</text>
+</svg>

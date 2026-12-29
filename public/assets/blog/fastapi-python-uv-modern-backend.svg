@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- uv resolving the environment -->
+  <rect x="104" y="226" width="300" height="224" rx="20" fill="#202325" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M104 272 H404" stroke="#EFBE8A" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="130" cy="249" r="5" fill="#EFBE8A" opacity="0.9"/>
+  <circle cx="150" cy="249" r="5" fill="#ffffff" opacity="0.25"/>
+  <circle cx="170" cy="249" r="5" fill="#ffffff" opacity="0.25"/>
+  <text x="130" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600"><tspan fill="#EFBE8A">$ </tspan><tspan fill="#ffffff" fill-opacity="0.75">uv venv</tspan></text>
+  <text x="130" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600"><tspan fill="#EFBE8A">$ </tspan><tspan fill="#ffffff" fill-opacity="0.75">uv add fastapi</tspan></text>
+  <text x="130" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" fill="#EFBE8A" opacity="0.85">resolved in 0.4s</text>
+  <text x="130" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#EFBE8A">$</text>
+  <rect x="150" y="400" width="11" height="20" rx="2" fill="#EFBE8A"/>
+  <path d="M404 338 H500" stroke="#EFBE8A" stroke-width="2.5" opacity="0.9" stroke-linecap="round" marker-end="url(#arr)"/>
+  <!-- Async API core -->
+  <circle cx="600" cy="338" r="94" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="600" cy="338" r="68" fill="url(#gold)" fill-opacity="0.11" stroke="url(#gold)" stroke-width="1.4" stroke-dasharray="6 6"/>
+  <path d="M614 280 L568 350 H598 L586 396 L634 324 H603 Z" fill="url(#gold)"/>
+  <!-- Server-sent event token stream -->
+  <text x="900" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.4">text/event-stream</text>
+  <path d="M700 262 H1100" stroke="#EFBE8A" stroke-width="1.4" stroke-dasharray="3 8" opacity="0.3"/>
+  <g opacity="1"><rect x="736" y="244" width="60" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="748" y="258" width="36" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.8"><rect x="812" y="244" width="84" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="824" y="258" width="60" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.6"><rect x="912" y="244" width="48" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="924" y="258" width="24" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.4"><rect x="976" y="244" width="70" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="988" y="258" width="46" height="8" rx="4" fill="#EFBE8A"/></g>
+  <path d="M700 338 H1100" stroke="#EFBE8A" stroke-width="1.4" stroke-dasharray="3 8" opacity="0.3"/>
+  <g opacity="1"><rect x="716" y="320" width="76" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="728" y="334" width="52" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.8"><rect x="808" y="320" width="56" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="820" y="334" width="32" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.6"><rect x="880" y="320" width="88" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="892" y="334" width="64" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.4"><rect x="984" y="320" width="50" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="996" y="334" width="26" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.2"><rect x="1050" y="320" width="40" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="1062" y="334" width="16" height="8" rx="4" fill="#EFBE8A"/></g>
+  <path d="M700 414 H1100" stroke="#EFBE8A" stroke-width="1.4" stroke-dasharray="3 8" opacity="0.3"/>
+  <g opacity="1"><rect x="748" y="396" width="52" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="760" y="410" width="28" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.8"><rect x="816" y="396" width="72" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="828" y="410" width="48" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.6"><rect x="904" y="396" width="60" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="916" y="410" width="36" height="8" rx="4" fill="#EFBE8A"/></g>
+  <g opacity="0.4"><rect x="980" y="396" width="84" height="36" rx="11" fill="#202325" stroke="#EFBE8A" stroke-width="1.6"/><rect x="992" y="410" width="60" height="8" rx="4" fill="#EFBE8A"/></g>
+</svg>

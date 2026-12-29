@@ -78,8 +78,7 @@ export const featuredArticle: Article = {
   summary:
     "Why 2026 marks the definitive move from simple LLM chat completions to autonomous multi-agent systems, standardizing agent tool-calling with Anthropic's Model Context Protocol (MCP), structured reasoning models, and eval-driven execution.",
   href: "/blog/agentic-ai-mcp-revolution",
-  thumbnailUrl:
-    "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=85",
+  thumbnailUrl: "/assets/blog/agentic-ai-mcp-revolution.svg",
   publishedAt: "August 24, 2026",
   readTime: "9 min read",
   author: {
@@ -160,7 +159,7 @@ export const articles: Article[] = [
     summary:
       "A practical guide to integrating the Meta WhatsApp Business Cloud API—covering webhook signature verification, interactive quick-reply buttons, template messaging, and real-time booking alerts.",
     href: "/blog/whatsapp-cloud-api-automation",
-    thumbnailUrl: "/assets/blog/whatsapp-api.svg",
+    thumbnailUrl: "/assets/blog/whatsapp-cloud-api-automation.svg",
     publishedAt: "December 20, 2026",
     readTime: "8 min read",
     author: {
@@ -206,7 +205,7 @@ Instead of plain text walls, use **Interactive Reply Buttons** and **Approved Me
     summary:
       "How to move beyond fragile prompt wrappers—implementing Zod/Pydantic structured extraction, vector database retrieval, streaming responses, and multi-model fallback reliability.",
     href: "/blog/production-llm-integration-architecture",
-    thumbnailUrl: "/assets/blog/llm-integration.svg",
+    thumbnailUrl: "/assets/blog/production-llm-integration-architecture.svg",
     publishedAt: "December 14, 2026",
     readTime: "9 min read",
     author: {
@@ -255,7 +254,7 @@ response = client.beta.chat.completions.parse(
     summary:
       "Designing an end-to-end creator pipeline that turns a single technical topic into hook-driven Instagram carousels, YouTube scripts, and brand-consistent high-CTR thumbnails.",
     href: "/blog/ai-insta-youtube-post-thumbnail-pipeline",
-    thumbnailUrl: "/assets/blog/insta-youtube-ai.svg",
+    thumbnailUrl: "/assets/blog/ai-insta-youtube-post-thumbnail-pipeline.svg",
     publishedAt: "December 08, 2026",
     readTime: "7 min read",
     author: {
@@ -291,7 +290,7 @@ An effective social post starts with visual hierarchy and curiosity gaps—not d
     summary:
       "How to catch UI regressions, broken responsive layouts, and slow API endpoints before production using Playwright E2E suites, visual diffs, and automated performance gates.",
     href: "/blog/modern-qa-playwright-ai-testing",
-    thumbnailUrl: "/assets/blog/qa-testing.svg",
+    thumbnailUrl: "/assets/blog/modern-qa-playwright-ai-testing.svg",
     publishedAt: "December 02, 2026",
     readTime: "8 min read",
     author: {
@@ -335,7 +334,7 @@ test("booking flow confirms slot and renders receipt", async ({ page }) => {
     summary:
       "Building next-gen customer and internal AI assistants using streaming SSE responses, vector memory, and multilingual Speech-to-Text / Text-to-Speech via Sarvam AI and ElevenLabs.",
     href: "/blog/conversational-ai-chatbot-rag-voice",
-    thumbnailUrl: "/assets/blog/ai-chatbot.svg",
+    thumbnailUrl: "/assets/blog/conversational-ai-chatbot-rag-voice.svg",
     publishedAt: "November 25, 2026",
     readTime: "9 min read",
     author: {
@@ -370,7 +369,7 @@ To eliminate awkward loading spinners, stream tokens directly from your FastAPI 
     summary:
       "Moving beyond static landing pages—how generative UI, intent-aware navigation, and embedded AI agents transform websites into active, goal-completing web applications.",
     href: "/blog/ai-agentic-websites-nextgen-ux",
-    thumbnailUrl: "/assets/blog/agentic-website.svg",
+    thumbnailUrl: "/assets/blog/ai-agentic-websites-nextgen-ux.svg",
     publishedAt: "November 18, 2026",
     readTime: "8 min read",
     author: {
@@ -409,7 +408,7 @@ if (toolCall.name === "show_available_slots") {
     summary:
       "How to build a conflict-free appointment and slot booking system featuring atomic slot locking, Razorpay payment verification webhooks, and instant WhatsApp confirmations.",
     href: "/blog/realtime-whatsapp-booking-system",
-    thumbnailUrl: "/assets/blog/booking-system.svg",
+    thumbnailUrl: "/assets/blog/realtime-whatsapp-booking-system.svg",
     publishedAt: "November 10, 2026",
     readTime: "8 min read",
     author: {
@@ -459,8 +458,7 @@ await db.runTransaction(async (tx) => {
     summary:
       "How the React 19 Compiler eliminates manual memoization (`useMemo`/`useCallback`), and how Partial Prerendering (PPR) delivers instant static shells with streamed dynamic AI components.",
     href: "/blog/nextjs-16-react-compiler",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/nextjs-16-react-compiler.svg",
     publishedAt: "August 20, 2026",
     readTime: "7 min read",
     author: {
@@ -540,8 +538,7 @@ Next.js in 2026 sets the standard for high-speed, resilient, and maintainable we
     summary:
       "The architectural paradigm shift away from traditional request/response client-server models toward local state as the source of truth, synchronized seamlessly via CRDTs and WebAssembly SQLite.",
     href: "/blog/local-first-architecture-crdts",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/local-first-architecture-crdts.svg",
     publishedAt: "August 16, 2026",
     readTime: "8 min read",
     author: {
@@ -607,8 +604,7 @@ Local-first is transforming applications from fragile cloud-dependent portals in
     summary:
       "Harnessing client hardware acceleration with WebGPU and ONNX Runtime Web to execute multimodal models, whisper transcription, and vector embeddings directly on-device with zero API fees.",
     href: "/blog/in-browser-ai-webgpu-transformers",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/in-browser-ai-webgpu-transformers.svg",
     publishedAt: "August 11, 2026",
     readTime: "7 min read",
     author: {
@@ -669,8 +665,7 @@ In-browser AI represents the ultimate convergence of privacy, cost efficiency, a
     summary:
       "Why naive semantic vector search fails in production, and how modern enterprise systems combine pgvector HNSW indexing, BM25 sparse keyword matching, rerankers, and GraphRAG knowledge graphs.",
     href: "/blog/production-rag-vector-search-2026",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/production-rag-vector-search-2026.svg",
     publishedAt: "August 6, 2026",
     readTime: "8 min read",
     author: {
@@ -736,8 +731,7 @@ After fetching candidate chunks via Hybrid Search:
     summary:
       "Engineering ultra-fast Python backends for streaming generative models, async background task queues, sub-millisecond serialization with Pydantic Rust core, and instantaneous dependency resolution with `uv`.",
     href: "/blog/fastapi-python-uv-modern-backend",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/fastapi-python-uv-modern-backend.svg",
     publishedAt: "July 31, 2026",
     readTime: "7 min read",
     author: {
@@ -804,8 +798,7 @@ Pydantic v2 moved validation logic to compiled Rust (\`pydantic-core\`), achievi
     summary:
       "Techniques for crafting visceral micro-interactions, pinned spatial storytelling, GPU-accelerated transforms, and layout animations without layout thrashing or Frame Budget violations.",
     href: "/blog/advanced-gsap-smooth-ui-motion",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/advanced-gsap-smooth-ui-motion.svg",
     publishedAt: "July 25, 2026",
     readTime: "6 min read",
     author: {
@@ -887,8 +880,7 @@ Combined with smooth scroll engines like Lenis, modern web applications feel as 
     summary:
       "How modern full-stack developers leverage Supabase as an enterprise backend platform: declarative RLS policies, automated migrations, edge functions, and zero-latency real-time subscriptions.",
     href: "/blog/supabase-postgres-edge-scale",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/supabase-postgres-edge-scale.svg",
     publishedAt: "July 18, 2026",
     readTime: "7 min read",
     author: {
@@ -959,8 +951,7 @@ Unifying relational queries, user permissions, and vector similarity into a sing
     summary:
       "An in-depth breakdown of React Native's New Architecture running by default: synchronous C++ JSI bridges, zero-bridge native module bindings, and file-based universal routing across iOS and Android.",
     href: "/blog/react-native-new-architecture-expo",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/react-native-new-architecture-expo.svg",
     publishedAt: "July 12, 2026",
     readTime: "8 min read",
     author: {
@@ -1023,8 +1014,7 @@ With native compile-time optimizations and universal components, writing cross-p
     summary:
       "Leveling up your TypeScript with template literal types, const type parameters, discriminated unions, branded types for domain modeling, and building type-safe API contracts end-to-end.",
     href: "/blog/typescript-5-type-system-mastery",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/typescript-5-type-system-mastery.svg",
     publishedAt: "July 5, 2026",
     readTime: "7 min read",
     author: {
@@ -1099,8 +1089,7 @@ Mastering these patterns ensures codebases remain robust, self-documenting, and 
     summary:
       "Breaking down the transition from slow text-to-speech cascading pipelines (STT -> LLM -> TTS) to native audio-to-audio streaming with WebSockets, WebRTC, and sub-300ms conversational turn-taking.",
     href: "/blog/realtime-voice-ai-webrtc",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/realtime-voice-ai-webrtc.svg",
     publishedAt: "June 28, 2026",
     readTime: "8 min read",
     author: {
@@ -1158,8 +1147,7 @@ Ultra-low-latency voice interfaces are transforming customer support, language t
     summary:
       "Moving beyond vibe checks: setting up automated regression test suites for prompts, semantic assertion testing, tracking token economics, and continuous tracing in production.",
     href: "/blog/llm-observability-evals-production",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/llm-observability-evals-production.svg",
     publishedAt: "June 20, 2026",
     readTime: "7 min read",
     author: {
@@ -1214,8 +1202,7 @@ Instrumenting LLM microservices with OpenTelemetry and tools like Langfuse or Ar
     summary:
       "Replacing fragile JavaScript positioning calculations and viewport-only media queries with CSS Container Queries, the native Popover API, CSS Anchor Positioning, and `@starting-style`.",
     href: "/blog/modern-css-anchor-positioning-container-queries",
-    thumbnailUrl:
-      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=80",
+    thumbnailUrl: "/assets/blog/modern-css-anchor-positioning-container-queries.svg",
     publishedAt: "June 14, 2026",
     readTime: "6 min read",
     author: {

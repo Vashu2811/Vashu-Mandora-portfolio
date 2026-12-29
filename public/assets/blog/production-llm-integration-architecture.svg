@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="52%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- Retrieved context chunks -->
+  <path d="M266 212 L514 312" stroke="#EFBE8A" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/>
+  <path d="M266 338 H508" stroke="#EFBE8A" stroke-width="2.2" opacity="0.85" stroke-linecap="round"/>
+  <path d="M266 464 L514 364" stroke="#EFBE8A" stroke-width="1.8" opacity="0.6" stroke-linecap="round"/>
+  <rect x="150" y="176" width="116" height="72" rx="14" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.55" stroke-width="1.6"/>
+  <rect x="166" y="194" width="54" height="9" rx="4.5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="166" y="212" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="166" y="226" width="60" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="150" y="302" width="116" height="72" rx="14" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.85" stroke-width="1.6"/>
+  <rect x="166" y="320" width="54" height="9" rx="4.5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="166" y="338" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="166" y="352" width="60" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="150" y="428" width="116" height="72" rx="14" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.55" stroke-width="1.6"/>
+  <rect x="166" y="446" width="54" height="9" rx="4.5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="166" y="464" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="166" y="478" width="60" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <!-- Model core -->
+  <circle cx="600" cy="338" r="92" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="600" cy="338" r="64" fill="url(#gold)" fill-opacity="0.12" stroke="url(#gold)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <path d="M600 294 L636 338 L600 382 L564 338 Z" fill="url(#gold)"/>
+  <!-- Fallback provider -->
+  <path d="M600 430 V478" stroke="#EFBE8A" stroke-width="2" stroke-dasharray="4 6" opacity="0.8" stroke-linecap="round" marker-end="url(#arr)"/>
+  <circle cx="600" cy="524" r="38" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.8" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M600 506 L616 524 L600 542 L584 524 Z" fill="#EFBE8A" opacity="0.55"/>
+  <text x="654" y="529" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="600" text-anchor="start" fill="#ffffff" opacity="0.4">fallback</text>
+  <!-- Schema-validated JSON -->
+  <path d="M692 338 H828" stroke="#EFBE8A" stroke-width="2.5" opacity="0.95" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="836" y="196" width="250" height="284" rx="22" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <text x="860" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="700" text-anchor="start" fill="#EFBE8A">{</text>
+  <rect x="884" y="262" width="64" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="962" y="262" width="84" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+  <path d="M1051.1 267 l3.5 3.5 l7 -7.699999999999999" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="884" y="302" width="48" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="946" y="302" width="100" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+  <path d="M1051.1 307 l3.5 3.5 l7 -7.699999999999999" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="884" y="342" width="72" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="970" y="342" width="60" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+  <path d="M1051.1 347 l3.5 3.5 l7 -7.699999999999999" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="884" y="382" width="56" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="954" y="382" width="88" height="10" rx="5" fill="#ffffff" opacity="0.28"/>
+  <path d="M1051.1 387 l3.5 3.5 l7 -7.699999999999999" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="860" y="452" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" font-weight="700" text-anchor="start" fill="#EFBE8A">}</text>
+</svg>

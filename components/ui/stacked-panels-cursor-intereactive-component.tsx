@@ -65,12 +65,14 @@ function Panel({
   waveY,
   scaleY,
   images,
+  tint = true,
 }: {
   index: number;
   total: number;
   waveY: ReturnType<typeof useSpring>;
   scaleY: ReturnType<typeof useSpring>;
   images?: string[];
+  tint?: boolean;
 }) {
   const t = index / (total - 1);
   const baseZ = (index - (total - 1)) * Z_SPREAD;
@@ -108,15 +110,17 @@ function Panel({
         loading="eager"
       />
       {/* Aesthetic gradient overlay */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: gradient,
-          mixBlendMode: "multiply",
-          opacity: 0.7,
-        }}
-      />
+      {tint && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: gradient,
+            mixBlendMode: "multiply",
+            opacity: 0.7,
+          }}
+        />
+      )}
       {/* Subtle dark vignette for depth */}
       <div
         style={{
@@ -142,10 +146,12 @@ function Panel({
 
 export interface StackedPanelsProps {
   images?: string[];
+  /** Multicolour overlay per panel. Turn off when the images already share a palette. */
+  tint?: boolean;
   className?: string;
 }
 
-export default function StackedPanels({ images, className = "" }: StackedPanelsProps = {}) {
+export default function StackedPanels({ images, tint = true, className = "" }: StackedPanelsProps = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isHovering = useRef(false);
 
@@ -318,6 +324,7 @@ export default function StackedPanels({ images, className = "" }: StackedPanelsP
             waveY={waveYSprings[i]}
             scaleY={scaleYSprings[i]}
             images={images}
+            tint={tint}
           />
         ))}
       </motion.div>

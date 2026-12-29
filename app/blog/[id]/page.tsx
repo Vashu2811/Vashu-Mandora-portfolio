@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Calendar, Clock, FolderPen, Tag as TagIcon } from "lucide-react";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { Simple01Vertical } from "@/components/marketing/blog/base-components/blog-cards";
+import { ArticleTag } from "@/components/marketing/blog/base-components/article-tag";
+import { ArticleContent } from "@/components/marketing/blog/article-content";
 import { articles, featuredArticle, Article } from "@/lib/blog-data";
 
 const allArticles: Article[] = [featuredArticle, ...articles];
@@ -23,7 +25,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: article.title,
       description: article.summary,
-      images: [{ url: article.thumbnailUrl }],
+      images: [
+        {
+          url: `/assets/blog/og/${article.id}.jpg`,
+          width: 1200,
+          height: 675,
+          alt: article.title,
+        },
+      ],
       type: "article",
     },
   };
@@ -59,13 +68,10 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Tags Bar */}
         <div className="flex flex-wrap items-center gap-2 mt-8">
           {article.tags.map((tag) => (
-            <span
-              key={tag.name}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--brand-accent)]/30 bg-[var(--brand-accent)]/10 px-3 py-1 text-xs font-bold text-neutral-600 dark:text-[var(--brand-accent)]"
-            >
+            <ArticleTag key={tag.name} className="py-1">
               <TagIcon className="size-3" />
               {tag.name}
-            </span>
+            </ArticleTag>
           ))}
         </div>
 
@@ -83,12 +89,12 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           <div className="flex items-center gap-6 text-xs font-medium text-neutral-500 dark:text-neutral-400">
             <div className="flex items-center gap-1.5">
-              <Calendar className="size-4 text-neutral-600 dark:text-[var(--brand-accent)]" />
+              <Calendar className="size-4 text-[var(--brand-accent-ink)]" />
               <span>{article.publishedAt}</span>
             </div>
             {article.readTime && (
               <div className="flex items-center gap-1.5">
-                <Clock className="size-4 text-neutral-600 dark:text-[var(--brand-accent)]" />
+                <Clock className="size-4 text-[var(--brand-accent-ink)]" />
                 <span>{article.readTime}</span>
               </div>
             )}
@@ -96,7 +102,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Featured Image */}
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 shadow-2xl">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-black/10 dark:border-white/10 bg-[#181a1b] shadow-2xl">
           <Image
             src={article.thumbnailUrl}
             alt={article.title}
@@ -108,24 +114,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Article Main Content */}
-        <div className="mt-12 text-foreground font-sans leading-relaxed text-base md:text-lg">
+        <div className="mt-10 font-sans">
           {article.content ? (
-            <div
-              className="space-y-6"
-              dangerouslySetInnerHTML={{
-                __html: article.content
-                  .replace(/### (.*)/g, '<h3 class="text-2xl font-bold font-outfit text-foreground mt-8 mb-3">$1</h3>')
-                  .replace(/## (.*)/g, '<h2 class="text-3xl font-extrabold font-outfit text-foreground mt-10 mb-4">$1</h2>')
-                  .replace(/# (.*)/g, '<h2 class="text-3xl font-extrabold font-outfit text-foreground mt-10 mb-4">$1</h2>')
-                  .replace(/```(?:typescript|tsx|python|javascript|bash|json|sql|css)?([\s\S]*?)```/g, '<pre class="bg-neutral-950 text-[var(--brand-accent)] p-5 rounded-2xl overflow-x-auto my-6 text-sm font-mono border border-white/10 shadow-xl leading-relaxed whitespace-pre">$1</pre>')
-                  .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-neutral-200 dark:bg-neutral-800 text-xs font-mono font-semibold text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)] border border-neutral-300 dark:border-neutral-700">$1</code>')
-                  .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-foreground">$1</strong>')
-                  .replace(/- (.*)/g, '<li class="ml-6 list-disc text-neutral-700 dark:text-neutral-300 my-1.5 leading-relaxed">$1</li>')
-                  .replace(/\n\n/g, '</p><p class="mt-4">'),
-              }}
-            />
+            <ArticleContent content={article.content} />
           ) : (
-            <p>
+            <p className="text-base leading-relaxed text-neutral-700 dark:text-neutral-300 md:text-lg">
               Full article contents for {article.title} detailing modern engineering best practices, performance guidelines, and technical considerations.
             </p>
           )}
@@ -148,7 +141,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {relatedArticles.length > 0 && (
           <section className="mt-20 border-t border-black/10 dark:border-white/10 pt-12">
             <h3 className="text-2xl font-extrabold font-outfit text-foreground mb-8 flex items-center gap-2">
-              <FolderPen className="size-5 text-dark/50 dark:text-[var(--brand-accent)]"/>
+              <FolderPen className="size-5 text-[var(--brand-accent-ink)]" />
               <span>More articles you might like</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

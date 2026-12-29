@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- Memo hooks made redundant by the compiler -->
+  <rect x="96" y="268" width="190" height="50" rx="25" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="191" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.45">useMemo</text>
+  <path d="M124 294 H258" stroke="#EFBE8A" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="96" y="358" width="190" height="50" rx="25" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="191" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="600" text-anchor="middle" fill="#ffffff" opacity="0.45">useCallback</text>
+  <path d="M116 384 H266" stroke="#EFBE8A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Page: static shell plus streamed Suspense boundaries -->
+  <rect x="330" y="158" width="540" height="360" rx="22" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M330 206 H870" stroke="#EFBE8A" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="358" cy="182" r="5" fill="#EFBE8A" opacity="0.9"/>
+  <circle cx="378" cy="182" r="5" fill="#ffffff" opacity="0.25"/>
+  <circle cx="398" cy="182" r="5" fill="#ffffff" opacity="0.25"/>
+  <rect x="430" y="172" width="340" height="20" rx="10" fill="#ffffff" opacity="0.07"/>
+  <rect x="350" y="224" width="120" height="274" rx="12" fill="#1b1d1f" stroke="#EFBE8A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="366" y="244" width="62" height="10" rx="5" fill="#EFBE8A"/>
+  <rect x="366" y="272" width="88" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="366" y="292" width="70" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="366" y="312" width="80" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="366" y="332" width="56" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="486" y="224" width="364" height="84" rx="12" fill="url(#gold)" fill-opacity="0.12" stroke="url(#gold)" stroke-width="1.8"/>
+  <rect x="504" y="244" width="150" height="12" rx="6" fill="#EFBE8A"/>
+  <rect x="504" y="268" width="230" height="8" rx="4" fill="#ffffff" opacity="0.25"/>
+  <rect x="504" y="284" width="180" height="8" rx="4" fill="#ffffff" opacity="0.18"/>
+  <rect x="486" y="324" width="174" height="174" rx="12" stroke="url(#gold)" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.85"/>
+  <rect x="506" y="440" width="18" height="40" rx="5" fill="#EFBE8A" opacity="0.35"/>
+  <rect x="536" y="410" width="18" height="70" rx="5" fill="#EFBE8A" opacity="0.5"/>
+  <rect x="566" y="425" width="18" height="55" rx="5" fill="#EFBE8A" opacity="0.65"/>
+  <rect x="596" y="385" width="18" height="95" rx="5" fill="#EFBE8A" opacity="0.8"/>
+  <rect x="626" y="360" width="18" height="120" rx="5" fill="url(#gold)"/>
+  <rect x="676" y="324" width="174" height="174" rx="12" stroke="url(#gold)" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>
+  <rect x="694" y="346" width="110" height="10" rx="5" fill="#ffffff" opacity="0.14"/>
+  <rect x="694" y="368" width="138" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <rect x="694" y="386" width="120" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <circle cx="742" cy="452" r="6" fill="#EFBE8A" opacity="0.95"/>
+  <circle cx="763" cy="452" r="6" fill="#EFBE8A" opacity="0.55"/>
+  <circle cx="784" cy="452" r="6" fill="#EFBE8A" opacity="0.25"/>
+  <!-- React badge -->
+  <circle cx="870" cy="158" r="54" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <ellipse cx="870" cy="158" rx="34" ry="12.9" stroke="url(#gold)" stroke-width="2.2" transform="rotate(0 870 158)"/>
+  <ellipse cx="870" cy="158" rx="34" ry="12.9" stroke="url(#gold)" stroke-width="2.2" transform="rotate(60 870 158)"/>
+  <ellipse cx="870" cy="158" rx="34" ry="12.9" stroke="url(#gold)" stroke-width="2.2" transform="rotate(120 870 158)"/>
+  <circle cx="870" cy="158" r="5.4" fill="#EFBE8A"/>
+  <!-- Server streaming the dynamic parts -->
+  <rect x="980" y="366" width="120" height="36" rx="12" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="1000" cy="384" r="4.5" fill="#EFBE8A"/>
+  <rect x="1016" y="380" width="64" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="980" y="412" width="120" height="36" rx="12" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="1000" cy="430" r="4.5" fill="#EFBE8A"/>
+  <rect x="1016" y="426" width="50" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <path d="M980 408 H882" stroke="#EFBE8A" stroke-width="3" stroke-dasharray="3 9" opacity="0.9" stroke-linecap="round" marker-end="url(#arr)"/>
+</svg>

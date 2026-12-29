@@ -287,7 +287,7 @@ export const BlogHeaderFeaturedPost01 = () => {
                 <div className="relative w-full h-[300px] sm:h-[480px] md:h-[520px] flex flex-col justify-center items-center bg-transparent">
                   {/* 3D Stacked Panels Interactive Canvas */}
                   <div className="w-full h-full">
-                    <StackedPanels images={blogImages} />
+                    <StackedPanels images={blogImages} tint={false} />
                   </div>
                 </div>
               </div>

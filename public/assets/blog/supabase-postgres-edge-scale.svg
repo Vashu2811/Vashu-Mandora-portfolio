@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#EFBE8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#181a1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D7B2"/>
+      <stop offset="50%" stop-color="#EFBE8A"/>
+      <stop offset="100%" stop-color="#C89258"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2223"/>
+      <stop offset="100%" stop-color="#141617"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L9 6 L2 10" stroke="#EFBE8A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- Table rows filtered by policy -->
+  <rect x="130" y="204" width="270" height="268" rx="20" fill="#202325" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="162" y="230" width="70" height="9" rx="4.5" fill="#EFBE8A"/>
+  <rect x="236" y="230" width="50" height="9" rx="4.5" fill="#ffffff" opacity="0.25"/>
+  <rect x="296" y="230" width="50" height="9" rx="4.5" fill="#ffffff" opacity="0.25"/>
+  <rect x="148" y="262" width="234" height="38" rx="10" fill="#EFBE8A" fill-opacity="0.12" stroke="#EFBE8A" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="162" y="276" width="60" height="10" rx="5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="236" y="277" width="50" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+  <rect x="296" y="277" width="34" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+  <path d="M352.4 282 l4 4 l8 -8.8" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="148" y="310" width="234" height="38" rx="10" fill="#1b1d1f" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <rect x="162" y="325" width="60" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <rect x="236" y="325" width="50" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <rect x="296" y="325" width="34" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <path d="M353 328 v-3 a5 5 0 0 1 10 0 v3" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="350" y="328" width="16" height="11" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="148" y="358" width="234" height="38" rx="10" fill="#EFBE8A" fill-opacity="0.12" stroke="#EFBE8A" stroke-opacity="0.7" stroke-width="1.5"/>
+  <rect x="162" y="372" width="60" height="10" rx="5" fill="#EFBE8A" opacity="0.9"/>
+  <rect x="236" y="373" width="50" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+  <rect x="296" y="373" width="34" height="8" rx="4" fill="#ffffff" opacity="0.3"/>
+  <path d="M352.4 378 l4 4 l8 -8.8" stroke="#EFBE8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="148" y="406" width="234" height="38" rx="10" fill="#1b1d1f" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <rect x="162" y="421" width="60" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <rect x="236" y="421" width="50" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <rect x="296" y="421" width="34" height="8" rx="4" fill="#ffffff" opacity="0.1"/>
+  <path d="M353 424 v-3 a5 5 0 0 1 10 0 v3" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="350" y="424" width="16" height="11" rx="3" fill="#ffffff" opacity="0.35"/>
+  <path d="M400 338 H496" stroke="#EFBE8A" stroke-width="2.5" opacity="0.9" stroke-linecap="round"/>
+  <!-- Database guarded by a policy shield -->
+  <path d="M500 226 V442 a100 34 0 0 0 200 0 V226" fill="#202325" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M500 296 a100 34 0 0 0 200 0" stroke="url(#gold)" stroke-width="1.8" opacity="0.7"/>
+  <path d="M500 366 a100 34 0 0 0 200 0" stroke="url(#gold)" stroke-width="1.8" opacity="0.7"/>
+  <ellipse cx="600" cy="226" rx="100" ry="34" fill="#2a2620" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M600 310 L654 330 V378 C654 410 631 432 600 444 C569 432 546 410 546 378 V330 Z" fill="#181a1b" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="600" cy="366" r="11" fill="url(#gold)"/>
+  <path d="M594 372 H606 L611 400 H589 Z" fill="url(#gold)"/>
+  <!-- Realtime change feed to subscribed clients -->
+  <path d="M700 338 H822" stroke="#EFBE8A" stroke-width="2.5" opacity="0.9" stroke-linecap="round"/>
+  <circle cx="832" cy="338" r="9" fill="#EFBE8A"/>
+  <path d="M856 314 A34 34 0 0 1 856 362" stroke="#EFBE8A" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <path d="M876 294 A62 62 0 0 1 876 382" stroke="#EFBE8A" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M896 274 A90 90 0 0 1 896 402" stroke="#EFBE8A" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+  <rect x="962" y="226" width="118" height="80" rx="16" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.6" stroke-width="1.6"/>
+  <circle cx="984" cy="250" r="5" fill="#EFBE8A"/>
+  <rect x="998" y="245" width="56" height="10" rx="5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="980" y="270" width="80" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="980" y="286" width="54" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="962" y="370" width="118" height="80" rx="16" fill="#202325" stroke="#EFBE8A" stroke-opacity="0.6" stroke-width="1.6"/>
+  <circle cx="984" cy="394" r="5" fill="#EFBE8A"/>
+  <rect x="998" y="389" width="44" height="10" rx="5" fill="#EFBE8A" opacity="0.85"/>
+  <rect x="980" y="414" width="70" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+  <rect x="980" y="430" width="84" height="8" rx="4" fill="#ffffff" opacity="0.2"/>
+</svg>
