@@ -29,7 +29,7 @@ type MailEnv = Record<string, string | undefined>;
 
 const FALLBACK_RECEIVER = "mandoravashu57@gmail.com";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const RESEND_DEFAULT_FROM = "Portfolio Contact <onboarding@resend.dev>";
+const RESEND_DEFAULT_FROM = "New Message from Portfolio Contact <onboarding@resend.dev>";
 /** Fail in seconds rather than leaving the visitor on a spinner. */
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -45,16 +45,115 @@ const escapeHtml = (value: string) =>
     .replace(/'/g, "&#39;");
 
 function compose({ name, email, message }: ContactMail) {
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeMessage = escapeHtml(message).replace(/\r?\n/g, "<br>");
+  const receivedAt = new Date().toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata",
+  });
+
   return {
-    subject: `New Portfolio Contact from ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\nMessage:\n${message}\n`,
-    html: `
-<h3>New Contact Form Submission</h3>
-<p><strong>Name:</strong> ${escapeHtml(name)}</p>
-<p><strong>Email:</strong> ${escapeHtml(email)}</p>
-<p><strong>Message:</strong></p>
-<p>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
-    `,
+    subject: `Portfolio Inquiry from ${name}`,
+    text: `New Portfolio Contact\n\nName: ${name}\nEmail: ${email}\nReceived: ${receivedAt}\n\nMessage:\n${message}\n`,
+    html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Portfolio Inquiry</title>
+</head>
+<body style="margin:0;padding:0;background-color:#0f1112;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#dedbd7;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#0f1112;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#181a1b;border:1px solid #2c2f33;border-radius:16px;overflow:hidden;">
+          <!-- Top Accent Bar -->
+          <tr>
+            <td style="height:4px;background:linear-gradient(90deg,#C89258,#EFBE8A,#F7D7B2);"></td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:28px 32px 20px 32px;border-bottom:1px solid #26292c;">
+              <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:rgba(239,190,138,0.12);border:1px solid rgba(239,190,138,0.35);color:#EFBE8A;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">
+                Portfolio Inquiry
+              </span>
+              <h1 style="margin:14px 0 4px 0;font-size:22px;line-height:1.3;font-weight:700;color:#ffffff;">
+                New message from ${safeName}
+              </h1>
+              <p style="margin:0;font-size:13px;color:#9ca3af;">
+                Received ${escapeHtml(receivedAt)} IST
+              </p>
+            </td>
+          </tr>
+
+          <!-- Sender Info Card -->
+          <tr>
+            <td style="padding:24px 32px 0 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#202325;border:1px solid #2d3136;border-radius:12px;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="padding-bottom:10px;width:90px;font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">
+                          Sender
+                        </td>
+                        <td style="padding-bottom:10px;font-size:14px;font-weight:600;color:#ffffff;">
+                          ${safeName}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width:90px;font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">
+                          Email
+                        </td>
+                        <td style="font-size:14px;">
+                          <a href="mailto:${safeEmail}" style="color:#EFBE8A;text-decoration:none;font-weight:600;">
+                            ${safeEmail}
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message Body -->
+          <tr>
+            <td style="padding:20px 32px 24px 32px;">
+              <p style="margin:0 0 10px 0;font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.8px;">
+                Message
+              </p>
+              <div style="background-color:#131516;border-left:3px solid #EFBE8A;border-radius:0 10px 10px 0;padding:18px 20px;font-size:15px;line-height:1.65;color:#dedbd7;">
+                ${safeMessage}
+              </div>
+            </td>
+          </tr>
+
+          <!-- CTA Button -->
+          <tr>
+            <td style="padding:4px 32px 30px 32px;">
+              <a href="mailto:${safeEmail}?subject=Re%3A%20Portfolio%20Inquiry" style="display:inline-block;padding:12px 24px;border-radius:999px;background-color:#EFBE8A;color:#181a1b;font-size:14px;font-weight:700;text-decoration:none;">
+                Reply to ${safeName} &rarr;
+              </a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:16px 32px;background-color:#141617;border-top:1px solid #26292c;font-size:12px;color:#6b7280;text-align:center;">
+              Sent via <span style="color:#EFBE8A;font-weight:600;">Vashu Mandora Portfolio</span> Contact Form
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`,
   };
 }
 
