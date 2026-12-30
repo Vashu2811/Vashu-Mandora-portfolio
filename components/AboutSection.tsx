@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useRef, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
@@ -585,12 +585,12 @@ const AboutSection = () => {
                 </GlassButton>
 
                 <GlassButton asChild size="lg" contentClassName="about-btn-text">
-                  <a href="/api/download-resume" className="about-btn">
+                  <Link href="/resume" className="about-btn">
                     <span className="about-btn-label">
                       Download CV
                       <Download size={18} />
                     </span>
-                  </a>
+                  </Link>
                 </GlassButton>
               </div>
             </div>

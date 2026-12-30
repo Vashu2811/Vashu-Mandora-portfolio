@@ -5,12 +5,16 @@ import dynamic from "next/dynamic";
 import { LayoutTemplate, Palette, Camera, BadgeCheck } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { DiaTextReveal } from "@/registry/magicui/dia-text-reveal";
-import { BRAND_ACCENT_RGB } from "@/lib/theme-colors";
 
-const MagicBento = dynamic(() => import("./MagicBento"), {
-  ssr: false,
-  loading: () => <div className="min-h-[400px] w-full rounded-2xl bg-neutral-100/50 dark:bg-neutral-900/50 animate-pulse" />,
-});
+const EngineeringEcosystem = dynamic(
+  () => import("./ecosystem/EngineeringEcosystem"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="min-h-[600px] w-full rounded-3xl bg-neutral-100/50 dark:bg-[#181a1b]/60 animate-pulse" />
+    ),
+  }
+);
 const SectionLabel = dynamic(() => import("./SectionLabel"));
 
 // Data for superpowers marquee
@@ -54,21 +58,9 @@ const SuperpowersSection = () => {
         </p>
       </div>
 
-      {/* MagicBento Grid with Interactive Spotlight, Particles & Border Glow */}
+      {/* Interactive 3D Engineering Ecosystem */}
       <div className="mb-16">
-        <MagicBento
-          textAutoHide={true}
-          enableStars
-          enableSpotlight
-          enableBorderGlow={true}
-          enableTilt
-          enableMagnetism
-          clickEffect
-          spotlightRadius={500}
-          particleCount={12}
-          glowColor={BRAND_ACCENT_RGB}
-          disableAnimations={false}
-        />
+        <EngineeringEcosystem />
       </div>
 
       {/* Infinite Moving Pill Marquee */}

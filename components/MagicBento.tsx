@@ -3,7 +3,16 @@
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import { gsap } from "gsap";
 import Image from "next/image";
-import { LayoutTemplate, Camera, Palette, BadgeCheck } from "lucide-react";
+import {
+  PlugZap,
+  Sparkles,
+  Bot,
+  Cpu,
+  Database,
+  Palette,
+  Wrench,
+  Cloud,
+} from "lucide-react";
 import { GlassButton } from "./ui/glass-button";
 
 import { BRAND_ACCENT_RGB } from "@/lib/theme-colors";
@@ -44,56 +53,91 @@ const brandImages = [
   "/assets/techstack/Nature4.jpg",
 ];
 
-// Card 1: Frontend Development (Large - Column 1 Top)
-const frontendDevCard: BentoCardProps = {
-  title: "Frontend Development",
+const ICON_CLASS =
+  "text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]";
+
+const INTEGRATION_PILLS = [
+  "OpenAI & Claude APIs",
+  "Meta WhatsApp Cloud API",
+  "Sarvam AI & ElevenLabs",
+  "Razorpay & Stripe",
+  "Twilio Voice & SMS",
+  "Webhooks & Socket.IO",
+];
+
+// Card 1: AI, WhatsApp Cloud API & All-Type Integrations (Large - Column 1 Top)
+const integrationsPowerCard: BentoCardProps = {
+  title: "AI, WhatsApp & LLM Integrations",
   description:
-    "I build responsive, high-performance interfaces using modern frameworks, with a strong focus on accessibility, clean architecture, and maintainable code.",
-  label: "Superpower",
-  icon: <LayoutTemplate size={32} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
+    "End-to-end integration power connecting OpenAI, Claude, Meta WhatsApp Cloud API, Voice AI, payment gateways, and real-time webhooks into one unified product.",
+  label: "Integrations",
+  icon: <PlugZap size={30} strokeWidth={1.5} className={ICON_CLASS} />,
   customContent: (
-    <div className="w-full mt-4 flex items-center justify-center overflow-hidden rounded-2xl border-black/600 border-2 bg-transparent p-3 sm:p-5 h-72 sm:h-80 md:h-96 lg:h-[300px] relative border-black/10 group shadow-inner">
-      <Image
-        src="/assets/SuperpowerImg.png"
-        alt="Frontend Development"
-        fill
-        sizes="(max-width: 768px) 100vw, 400px"
-        loading="lazy"
-        className="object-contain group-hover:scale-105 transition-transform duration-500"
-      />
+    <div className="w-full mt-4 rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02] p-4 sm:p-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {INTEGRATION_PILLS.map((pill) => (
+          <div
+            key={pill}
+            className="flex items-center gap-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-[#1f2224] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-neutral-800 dark:text-neutral-200"
+          >
+            <span className="h-2 w-2 rounded-full bg-[var(--brand-accent)] shrink-0" />
+            <span className="truncate">{pill}</span>
+          </div>
+        ))}
+      </div>
     </div>
   ),
 };
 
-// Card 2: Application Logic (Small - Column 1 Bottom)
+// Card 2: Next-Gen Web (Compact - Column 2)
+const nextGenWebCard: BentoCardProps = {
+  title: "Next-Gen Web",
+  description:
+    "High-performance React, Next.js, TypeScript, Framer Motion, GSAP, and Three.js experiences engineered for 60fps fluidity.",
+  label: "Frontend",
+  icon: <Sparkles size={24} strokeWidth={1.5} className={ICON_CLASS} />,
+  isCompact: true,
+};
+
+// Card 3: Agentic Websites (Compact - Column 2)
+const agenticWebCard: BentoCardProps = {
+  title: "Agentic Websites",
+  description:
+    "Intelligent web interfaces with embedded AI chatbots, tool-calling flows, and generative UI that reason and act in real time.",
+  label: "AI Agents",
+  icon: <Bot size={24} strokeWidth={1.5} className={ICON_CLASS} />,
+  isCompact: true,
+};
+
+// Card 4: Application Logic (Compact - Column 1)
 const applicationLogicCard: BentoCardProps = {
   title: "Application Logic",
   description:
-    "I handle the rules, validations, and workflows that make an application behave correctly behind the scenes.",
+    "Clean Node.js, Python & FastAPI architectures handling business rules, validations, PostgreSQL schemas, and real-time workflows.",
   label: "Core",
-  icon: <Camera size={26} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
+  icon: <Cpu size={24} strokeWidth={1.5} className={ICON_CLASS} />,
   isCompact: true,
 };
 
-// Card 3: Performance & Optimization (Small - Column 2 Top)
-const performanceOptCard: BentoCardProps = {
-  title: "Performance & Optimization",
+// Card 5: RAG Solutions (Compact - Column 1)
+const ragSolutionsCard: BentoCardProps = {
+  title: "RAG Solutions",
   description:
-    "I optimize load times, bundle sizes, and runtime performance to deliver fast, efficient experiences across devices and network conditions.",
-  label: "Speed",
-  icon: <Palette size={26} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
+    "Vector databases, semantic document chunking, and AI-powered data extraction for accurate, grounded knowledge retrieval.",
+  label: "Vector AI",
+  icon: <Database size={24} strokeWidth={1.5} className={ICON_CLASS} />,
   isCompact: true,
 };
 
-// Card 4: Attentive UI (Large - Column 2 Bottom)
-const attentiveUICard: BentoCardProps = {
-  title: "Attentive UI",
+// Card 6: UI/UX & Attentive Craft (Large - Column 2 Bottom)
+const uiUxCard: BentoCardProps = {
+  title: "UI/UX & Attentive Craft",
   description:
-    "Like a deer alert to its surroundings, I craft interfaces that respond quickly to user actions and adapt seamlessly across devices, maintaining balance between performance, clarity, and smooth interaction.",
-  label: "Craft",
-  icon: <BadgeCheck size={32} strokeWidth={1.5} className="text-[var(--brand-accent-dark)] dark:text-[var(--brand-accent)]" />,
+    "From Figma wireframes to responsive, accessible interfaces—crafted with balance between visual clarity, motion, and seamless user interaction.",
+  label: "UI / UX",
+  icon: <Palette size={30} strokeWidth={1.5} className={ICON_CLASS} />,
   customContent: (
-    <div className="w-full mt-8 overflow-hidden rounded-2xl bg-gray-100/90 dark:bg-black/60 p-4 h-48 sm:h-56 md:h-64 relative border border-black/10 dark:border-white/10 shadow-inner flex items-center group">
+    <div className="w-full mt-6 overflow-hidden rounded-2xl bg-gray-100/90 dark:bg-black/60 p-4 h-48 sm:h-56 relative border border-black/10 dark:border-white/10 shadow-inner flex items-center group">
       {/* Left Liquid Glass Fade Overlay */}
       <div className="absolute left-0 top-0 bottom-0 w-1 sm:w-5 z-10 pointer-events-none bg-gradient-to-r from-gray-100 via-gray-100/80 to-transparent dark:from-[#181a1b] dark:via-[#181a1b]/80 dark:to-transparent backdrop-blur-[2px]" />
 
@@ -104,21 +148,41 @@ const attentiveUICard: BentoCardProps = {
         {[...brandImages, ...brandImages].map((img, i) => (
           <div
             key={i}
-            className="relative w-60 h-40 sm:w-72 sm:h-48 md:w-80 md:h-52 rounded-xl overflow-hidden shrink-0 border border-black/10 dark:border-white/10 shadow-md group"
+            className="relative w-56 h-36 sm:w-64 sm:h-44 rounded-xl overflow-hidden shrink-0 border border-black/10 dark:border-white/10 shadow-md group"
           >
             <Image
               src={img}
-              alt={`Branding ${i}`}
+              alt={`UI Craft ${i}`}
               fill
               loading="lazy"
               className="object-cover group-hover:scale-105 transition-transform duration-500"
-              sizes="(max-width: 768px) 240px, 320px"
+              sizes="(max-width: 768px) 224px, 256px"
             />
           </div>
         ))}
       </div>
     </div>
   ),
+};
+
+// Card 7: Maintenance & QA (Compact - Column 2)
+const maintenanceCard: BentoCardProps = {
+  title: "Maintenance & QA",
+  description:
+    "Continuous performance optimization, Playwright E2E testing, debugging, and zero-downtime updates to keep products fast and reliable.",
+  label: "Reliability",
+  icon: <Wrench size={24} strokeWidth={1.5} className={ICON_CLASS} />,
+  isCompact: true,
+};
+
+// Card 8: AWS & Cloud Hosting (Compact - Column 1)
+const awsHostingCard: BentoCardProps = {
+  title: "AWS & Cloud Hosting",
+  description:
+    "Production deployments on AWS EC2, dynamic S3 storage pipelines, Lambda email automation, and SSL Certificate Manager.",
+  label: "Cloud",
+  icon: <Cloud size={24} strokeWidth={1.5} className={ICON_CLASS} />,
+  isCompact: true,
 };
 
 const createParticleElement = (
@@ -760,22 +824,22 @@ export default function MagicBento({
       )}
 
       <BentoCardGrid gridRef={gridRef}>
-        {/* 2 Column Asymmetric Bento Layout */}
+        {/* 2 Column Asymmetric Bento Layout (8 Superpowers) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
-          {/* Column 1: Left */}
+          {/* Column 1: Left (1 Large + 3 Compact) */}
           <div className="flex flex-col gap-5">
-            {/* Card 1: Frontend Development (Large) */}
-            {renderSingleCard(frontendDevCard, "frontend-dev")}
-            {/* Card 2: Application Logic (Small) */}
+            {renderSingleCard(integrationsPowerCard, "integrations-power")}
             {renderSingleCard(applicationLogicCard, "app-logic")}
+            {renderSingleCard(ragSolutionsCard, "rag-solutions")}
+            {renderSingleCard(awsHostingCard, "aws-hosting")}
           </div>
 
-          {/* Column 2: Right */}
+          {/* Column 2: Right (3 Compact + 1 Large) */}
           <div className="flex flex-col gap-5">
-            {/* Card 3: Performance & Optimization (Small) */}
-            {renderSingleCard(performanceOptCard, "perf-opt")}
-            {/* Card 4: Attentive UI (Large) */}
-            {renderSingleCard(attentiveUICard, "attentive-ui")}
+            {renderSingleCard(nextGenWebCard, "next-gen-web")}
+            {renderSingleCard(agenticWebCard, "agentic-web")}
+            {renderSingleCard(maintenanceCard, "maintenance-qa")}
+            {renderSingleCard(uiUxCard, "ui-ux-craft")}
           </div>
         </div>
       </BentoCardGrid>
