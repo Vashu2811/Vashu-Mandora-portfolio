@@ -34,7 +34,7 @@ export const testimonials: Testimonial[] = [
     relationship: "client",
     quote:
       "Clear communication from the first call to the final handover. Requirements were turned into clean, working features, and progress updates arrived before I had to ask for them.",
-    approved: false,
+    approved: true,
   },
   {
     id: "jaydev-vara",
@@ -42,7 +42,7 @@ export const testimonials: Testimonial[] = [
     relationship: "senior",
     quote:
       "A developer who is comfortable across the stack, from React interfaces to backend APIs. Takes feedback well in code reviews and keeps raising the quality of the work.",
-    approved: false,
+    approved: true,
   },
   {
     id: "nirav-gondecha",
@@ -50,7 +50,7 @@ export const testimonials: Testimonial[] = [
     relationship: "client",
     quote:
       "Dependable delivery and solid engineering. The application was well structured, issues were resolved quickly, and every change was explained in plain language.",
-    approved: false,
+    approved: true,
   },
   {
     id: "ashutosh-singh",
@@ -58,7 +58,7 @@ export const testimonials: Testimonial[] = [
     relationship: "senior",
     quote:
       "A reliable teammate who contributes well beyond the assigned tickets. Debugs methodically, documents decisions, and collaborates smoothly with the rest of the team.",
-    approved: false,
+    approved: true,
   },
   {
     id: "christopher",
@@ -66,7 +66,7 @@ export const testimonials: Testimonial[] = [
     relationship: "client",
     quote:
       "A strong problem-solver. When requirements shifted in the middle of the project, the approach was adjusted quickly without compromising the quality of the code or the timeline.",
-    approved: false,
+    approved: true,
   },
   {
     id: "rajesh-desi",
@@ -74,7 +74,7 @@ export const testimonials: Testimonial[] = [
     relationship: "senior",
     quote:
       "Takes ownership of features from planning to deployment. Picks up new tools quickly, asks the right questions early, and follows every task through to completion.",
-    approved: false,
+    approved: true,
   },
   {
     id: "jayson",
@@ -82,7 +82,7 @@ export const testimonials: Testimonial[] = [
     relationship: "client",
     quote:
       "Real attention to detail on both the frontend and the backend. The interface was polished and responsive, and collaboration stayed easy throughout the project.",
-    approved: false,
+    approved: true,
   },
 ];
 

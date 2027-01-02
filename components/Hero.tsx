@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { CornerDownRight } from "lucide-react";
@@ -440,7 +440,7 @@ function AvatarWithWave({
   className,
   style,
   imageSize,
-  spinningText = "VASHU MANDORA â€¢ FULL STACK DEVELOPER â€¢ ",
+  spinningText = "VASHU MANDORA • FULL STACK DEVELOPER • ",
 }: {
   className?: string;
   style?: React.CSSProperties;

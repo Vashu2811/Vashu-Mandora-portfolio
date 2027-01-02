@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { MousePointer2, List, PenTool, Rocket, Smile } from "lucide-react";
@@ -32,7 +32,7 @@ const steps = [
   {
     id: 4,
     title: "Ship, Measure, Optimize",
-    desc: "We launch with intent, track real usage, and refine continuously. The product evolves based on dataâ€”not opinions.",
+    desc: "We launch with intent, track real usage, and refine continuously. The product evolves based on data—not opinions.",
     icon: <Rocket size={32} strokeWidth={1.5} />,
   },
 ];
@@ -90,7 +90,7 @@ const ProcessSection = () => {
               className="cta-text"
               style={isMobile ? { fontSize: "12px" } : undefined}
             >
-              You donâ€™t hand off work. We move together.
+              You don’t hand off work. We move together.
             </div>
             <div
               className="cta-subtext"

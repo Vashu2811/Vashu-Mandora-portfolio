@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -164,12 +164,12 @@ export function ExperienceDetailModal({
                     <Calendar className="w-3.5 h-3.5" />
                     {experience.period}
                   </span>
-                  <span>â€¢</span>
+                  <span>•</span>
                   <span className="flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5" />
                     {experience.location}
                   </span>
-                  <span>â€¢</span>
+                  <span>•</span>
                   <span className="px-2 py-0.5 rounded bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800">
                     {experience.duration}
                   </span>
@@ -351,7 +351,7 @@ export function ExperienceDetailModal({
                   &ldquo;{experience.content.reflectionQuote}&rdquo;
                 </p>
                 <div className="text-[11px] font-outfit text-neutral-500">
-                  â€” Vashu Mandora â€¢ {experience.company}
+                  — Vashu Mandora • {experience.company}
                 </div>
               </div>
 

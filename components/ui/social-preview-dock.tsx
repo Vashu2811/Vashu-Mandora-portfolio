@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import Image from "next/image";
@@ -6,9 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Social Preview Dock â€” a row of social links sharing one preview card.
+ * Social Preview Dock — a row of social links sharing one preview card.
  *
- * One panel owns the card surface â€” border, background, rounding, shadow â€” and
+ * One panel owns the card surface — border, background, rounding, shadow — and
  * resizes itself between profiles, the way a navigation menu viewport does.
  * Hovering an icon measures that card's natural box and springs the panel's
  * width, height and x onto it while the contents cross-fade inside.
