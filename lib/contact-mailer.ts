@@ -55,7 +55,7 @@ function compose({ name, email, message }: ContactMail) {
   });
 
   return {
-    subject: `Portfolio Inquiry from ${name}`,
+    subject: `New Message from Portfolio Contact from ${name}`,
     text: `New Portfolio Contact\n\nName: ${name}\nEmail: ${email}\nReceived: ${receivedAt}\n\nMessage:\n${message}\n`,
     html: `<!DOCTYPE html>
 <html lang="en">

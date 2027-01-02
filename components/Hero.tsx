@@ -137,7 +137,7 @@ export default function Hero({ onLoaded }: HeroProps) {
               maxOpacity={0.2}
               duration={3}
               repeatDelay={1}
-              className="fill-[#181a1b] stroke-neutral-400/40 dark:fill-neutral-600/30 dark:stroke-neutral-600/30 [mask-image:linear-gradient(to_bottom,white_90%,transparent)] -top-[400px] inset-x-0 h-[calc(100%+1100px)] skew-y-12"
+              className="text-[color:var(--brand-accent-dark)] dark:text-[color:var(--brand-accent)] fill-[#181a1b] stroke-neutral-400/40 dark:fill-neutral-600/30 dark:stroke-neutral-600/30 [mask-image:linear-gradient(to_bottom,white_90%,transparent)] -top-[400px] inset-x-0 h-[calc(100%+1100px)] skew-y-12"
             />
           </div>
 
@@ -286,7 +286,7 @@ export default function Hero({ onLoaded }: HeroProps) {
               maxOpacity={0.25}
               duration={3}
               repeatDelay={1.5}
-              className="fill-[#181a1b] stroke-neutral-400/40 dark:fill-neutral-600/30 dark:stroke-neutral-600/30 [mask-image:linear-gradient(to_bottom,white_90%,transparent)] -top-[400px] inset-x-0 h-[calc(100%+1200px)] skew-y-12"
+              className="text-[color:var(--brand-accent-dark)] dark:text-[color:var(--brand-accent)] fill-[#181a1b] stroke-neutral-400/40 dark:fill-neutral-600/30 dark:stroke-neutral-600/30 [mask-image:linear-gradient(to_bottom,white_90%,transparent)] -top-[400px] inset-x-0 h-[calc(100%+1200px)] skew-y-12"
             />
           </div>
 

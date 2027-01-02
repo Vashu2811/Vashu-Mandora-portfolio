@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -5373,4 +5373,974 @@ html[data-magicui-theme-vt="active"]::view-transition-new(root) {
     rgba(var(--entrance-light), var(--entrance-light-strength)) 0%,
     rgba(var(--entrance-light), 0) 100%
   );
+}
+
+/* ==========================================================================
+   Testimonials: one sheet of paper, torn away to show the next
+   ========================================================================== */
+
+.tm-section {
+  --tm-paper: #f9f9f7;
+  --tm-border: #e2e1d9;
+  --tm-fibre: #ffffff;
+  --tm-text: #2e3035;
+  --tm-muted: #6e6a64;
+  --tm-line: var(--brand-accent-dark);
+  --tm-grain-opacity: 0.07;
+  --tm-shade: 0.1;
+  --tm-cast: 0.3;
+  --tm-sheet-shadow: 0 1px 1px rgba(14, 16, 18, 0.05),
+    0 14px 26px -14px rgba(14, 16, 18, 0.2),
+    0 34px 60px -30px rgba(14, 16, 18, 0.24);
+  --tm-stack-shadow: 0 10px 18px -14px rgba(14, 16, 18, 0.28);
+  --tm-radius: 14px;
+  --tm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Black noise with the alpha taken from one channel, used as paper grain. */
+  --tm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  padding: 1rem clamp(1.25rem, 5vw, 4rem) clamp(4rem, 8vw, 7rem);
+}
+
+[data-theme="dark"] .tm-section {
+  --tm-paper: #131516;
+  --tm-border: #393e41;
+  --tm-fibre: #6e6a64;
+  --tm-text: #d8d4cf;
+  --tm-muted: #a39b8e;
+  --tm-line: var(--brand-accent);
+  --tm-grain-opacity: 0.16;
+  --tm-shade: 0.4;
+  --tm-cast: 0.6;
+  --tm-sheet-shadow: 0 1px 1px rgba(0, 0, 0, 0.3),
+    0 16px 30px -14px rgba(0, 0, 0, 0.6),
+    0 38px 64px -30px rgba(0, 0, 0, 0.75);
+  --tm-stack-shadow: 0 10px 18px -14px rgba(0, 0, 0, 0.7);
+}
+
+.tm-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.tm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.tm-header {
+  max-width: 40rem;
+  margin: 0 auto clamp(2.75rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.tm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--tm-border);
+  border-radius: 999px;
+  background: var(--tm-paper);
+  color: var(--tm-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.tm-eyebrow-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(var(--brand-accent-rgb), 0.25);
+}
+
+.tm-title {
+  margin: 1.25rem 0 1rem;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.tm-title-accent {
+  color: var(--tm-line);
+}
+
+.tm-lede {
+  margin: 0;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--gray-600);
+  text-wrap: balance;
+}
+
+.tm-preview-note {
+  max-width: 34rem;
+  margin: 1.75rem auto 0;
+  color: var(--tm-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Scroll reveal: armed by the component, so nothing is hidden without it. */
+.tm-section[data-armed] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.7s var(--tm-ease), transform 0.7s var(--tm-ease);
+}
+
+.tm-section[data-armed] [data-reveal][data-inview] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slider layout: arrows either side of the sheet -------------------------- */
+
+.tm-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 46rem) auto;
+  grid-template-areas:
+    "previous stage next"
+    ". dots .";
+  align-items: center;
+  justify-content: center;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  row-gap: 2.5rem;
+}
+
+.tm-slider[data-single] {
+  grid-template-columns: minmax(0, 46rem);
+  grid-template-areas: "stage";
+}
+
+.tm-nav-previous {
+  grid-area: previous;
+}
+
+.tm-nav-next {
+  grid-area: next;
+}
+
+.tm-nav {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--tm-border);
+  border-radius: 50%;
+  background: var(--tm-paper);
+  color: var(--foreground);
+  box-shadow: 0 10px 20px -14px rgba(14, 16, 18, 0.35);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease, opacity 0.3s ease, transform 0.3s var(--tm-ease);
+}
+
+.tm-nav svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s var(--tm-ease);
+}
+
+.tm-nav:focus-visible,
+.tm-dot:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+.tm-nav:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) {
+  .tm-nav:hover {
+    border-color: var(--brand-accent-dark);
+    background: var(--brand-accent);
+    color: #0e1012;
+  }
+
+  .tm-nav-previous:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .tm-nav-next:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Clicks are ignored while a tear is running; the arrows show it. */
+.tm-slider[data-busy] .tm-nav {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tm-dots {
+  grid-area: dots;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.tm-dot {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.5rem;
+  padding: 0;
+}
+
+.tm-dot::before {
+  content: "";
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--tm-border);
+  transform: scaleX(0.55);
+  transition: background-color 0.4s ease, transform 0.4s var(--tm-ease);
+}
+
+.tm-dot[aria-current]::before {
+  background: var(--tm-line);
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .tm-dot:hover::before {
+    background: var(--tm-muted);
+  }
+
+  .tm-dot[aria-current]:hover::before {
+    background: var(--tm-line);
+  }
+}
+
+/* The stage: the sheet on top of a small stack ---------------------------- */
+
+.tm-stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+/* Two sheets underneath; the next testimonial rises from the first one. */
+.tm-stage::before,
+.tm-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  background: var(--tm-paper);
+  box-shadow: var(--tm-stack-shadow);
+}
+
+.tm-stage::before {
+  transform: translate3d(0, 16px, 0) rotate(1.1deg) scale(0.97);
+}
+
+.tm-stage::after {
+  transform: translate3d(0, 9px, 0) rotate(-1.4deg) scale(0.985);
+}
+
+.tm-slider[data-single] .tm-stage::before,
+.tm-slider[data-single] .tm-stage::after {
+  display: none;
+}
+
+/* The sheet. Every testimonial sits in the same cell, so the sheet is always
+   the size of the longest one and never changes between them. */
+.tm-sheet {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: clamp(21rem, 30vw, 23rem);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  background: var(--tm-paper);
+  box-shadow: var(--tm-sheet-shadow);
+  color: var(--tm-text);
+}
+
+.tm-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--tm-grain);
+  opacity: var(--tm-grain-opacity);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .tm-sheet::before {
+  filter: invert(1);
+}
+
+.tm-content {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  min-width: 0;
+  margin: 0;
+  visibility: hidden;
+}
+
+.tm-content[data-active] {
+  visibility: visible;
+}
+
+.tm-content-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tm-count {
+  color: var(--tm-muted);
+  font-family: var(--font-outfit);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.tm-count-current {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+/* Unapproved wording, local preview only. */
+.tm-draft {
+  color: var(--brand-accent-ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.tm-quote {
+  flex: 1;
+  margin: 0;
+}
+
+.tm-quote p {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-outfit);
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.tm-author {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.tm-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.75);
+  border-radius: 50%;
+  background: rgba(var(--brand-accent-rgb), 0.22);
+  color: var(--brand-accent-ink);
+  font-family: var(--font-outfit);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tm-author-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tm-name {
+  color: var(--foreground);
+  font-family: var(--font-outfit);
+  font-size: 1.0625rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tm-role {
+  margin-top: 0.3rem;
+  color: var(--tm-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* The next sheet: lifted from the stack, out of the shade ----------------- */
+
+.tm-sheet::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tm-sheet[data-entering] {
+  animation: tm-rise var(--tm-dur) both;
+}
+
+.tm-sheet[data-entering]::after {
+  animation: tm-shade var(--tm-dur) both;
+}
+
+@keyframes tm-rise {
+  0%,
+  24% {
+    transform: translate3d(0, 9px, 0) rotate(-1.4deg) scale(0.985);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  88%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes tm-shade {
+  0%,
+  20% {
+    opacity: var(--tm-shade);
+    animation-timing-function: ease-out;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The tear: the old sheet in two halves, thrown clear ---------------------- */
+
+.tm-tear {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.tm-piece,
+.tm-piece-shadow {
+  --tm-side: -1;
+  --tm-turn: calc(var(--tm-side) * var(--tm-dir));
+  position: absolute;
+  inset: 0;
+  /* Hinged where the rip ends, so the halves open from where it starts. */
+  transform-origin: var(--tm-ox) var(--tm-oy);
+  will-change: transform, opacity;
+}
+
+.tm-piece[data-side="right"],
+.tm-piece-shadow[data-side="right"] {
+  --tm-side: 1;
+}
+
+.tm-piece {
+  animation: tm-piece var(--tm-dur) both;
+}
+
+.tm-sheet-clone {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  box-shadow: none;
+}
+
+.tm-sheet-clone::after {
+  display: none;
+}
+
+/* The pale core of the paper along the torn edge. */
+.tm-fibre-run,
+.tm-fibre {
+  position: absolute;
+  inset: 0;
+}
+
+.tm-fibre {
+  border-radius: var(--tm-radius);
+  background: var(--tm-fibre);
+}
+
+/* The rip travels the length of the sheet before the halves part. */
+.tm-fibre-run {
+  animation: tm-rip calc(var(--tm-dur) * 0.34) cubic-bezier(0.5, 0, 0.8, 0.5) both;
+}
+
+@keyframes tm-rip {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.tm-tear[data-direction="previous"] .tm-fibre-run {
+  animation-name: tm-rip-up;
+}
+
+@keyframes tm-rip-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes tm-piece {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  12% {
+    transform: translate3d(0, 0, 0) rotate(calc(var(--tm-turn) * 0.5deg))
+      rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  48% {
+    transform: translate3d(calc(var(--tm-side) * 2%), 0, 30px)
+      rotate(calc(var(--tm-turn) * 6deg))
+      rotateY(calc(var(--tm-side) * -7deg));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.6);
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tm-side) * 48%), 30%, 70px)
+      rotate(calc(var(--tm-turn) * 20deg))
+      rotateY(calc(var(--tm-side) * -26deg));
+  }
+}
+
+/* A soft cast shadow under each half, kept below both so that neither half
+   darkens the other before they part. */
+.tm-piece-shadow {
+  top: 18px;
+  bottom: -18px;
+  filter: blur(16px);
+  animation: tm-piece-shadow var(--tm-dur) both;
+}
+
+.tm-piece-shadow-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--tm-radius);
+  background: #000;
+}
+
+@keyframes tm-piece-shadow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  12% {
+    opacity: calc(var(--tm-cast) * 0.3);
+    transform: translate3d(0, 0, 0) rotate(calc(var(--tm-turn) * 0.5deg));
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  48% {
+    opacity: var(--tm-cast);
+    transform: translate3d(calc(var(--tm-side) * 2.5%), 2%, 0)
+      rotate(calc(var(--tm-turn) * 6deg));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.6);
+  }
+  78% {
+    opacity: calc(var(--tm-cast) * 0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tm-side) * 46%), 34%, 0)
+      rotate(calc(var(--tm-turn) * 20deg));
+  }
+}
+
+/* Small scraps shaken loose along the rip. */
+.tm-scrap {
+  position: absolute;
+  background: var(--tm-fibre);
+  opacity: 0;
+  animation: tm-scrap calc(var(--tm-dur) * 0.62) cubic-bezier(0.3, 0, 0.8, 0.6) both;
+}
+
+@keyframes tm-scrap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tm-scrap-x), var(--tm-scrap-y), 0)
+      rotate(var(--tm-scrap-turn));
+  }
+}
+
+/* Phone: the sheet takes the width, the arrows move underneath ------------ */
+
+@media (max-width: 679px) {
+  .tm-slider {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "stage stage stage"
+      "previous dots next";
+    column-gap: 0.75rem;
+    row-gap: 2.25rem;
+  }
+
+  .tm-slider[data-single] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage";
+  }
+
+  .tm-nav {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .tm-dots {
+    gap: 0;
+  }
+
+  .tm-dot {
+    width: 1.5rem;
+  }
+
+  .tm-content-top {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-tear {
+    display: none;
+  }
+
+  .tm-sheet[data-entering],
+  .tm-sheet[data-entering]::after {
+    animation: none;
+  }
+
+  .tm-nav,
+  .tm-nav svg,
+  .tm-dot::before {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Testimonials Scanner Stream (Process-Card UI + Laser ASCII Scanner)
+   ========================================================================== */
+
+.tms-section {
+  --tms-surface: #f9f9f7;
+  --tms-border: #e2e1d9;
+  --tms-grid-line: rgba(14, 16, 18, 0.055);
+  --tms-text: #2e3035;
+  --tms-muted: #6e6a64;
+  --tms-num: #d4d1c7;
+  --tms-accent: var(--brand-accent-dark);
+  --tms-ascii: rgba(154, 106, 56, 0.72);
+  padding: 1rem 0 clamp(4rem, 8vw, 7rem);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .tms-section {
+  --tms-surface: #131516;
+  --tms-border: #393e41;
+  --tms-grid-line: rgba(255, 255, 255, 0.045);
+  --tms-text: #d8d4cf;
+  --tms-muted: #a39b8e;
+  --tms-num: rgba(216, 212, 207, 0.85);
+  --tms-accent: var(--brand-accent);
+  --tms-ascii: rgba(239, 190, 138, 0.65);
+}
+
+.tms-header {
+  max-width: 40rem;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+
+.tms-stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tms-particle-canvas {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 280px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tms-scanner-canvas {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 320px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.tms-card-stream {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  z-index: 5;
+  touch-action: pan-y;
+}
+
+.tms-card-line {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+}
+
+.tms-card-line:active {
+  cursor: grabbing;
+}
+
+.tms-card-wrapper {
+  position: relative;
+  width: 380px;
+  height: 260px;
+  flex-shrink: 0;
+}
+
+.tms-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+/* Normal Process-card UI */
+.tms-card-normal {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--tms-surface);
+  border: 1px solid var(--tms-border);
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.35);
+  clip-path: inset(0 0 0 var(--clip-right, 0%));
+  transition: border-color 0.3s ease;
+}
+
+.tms-card-wrapper:hover .tms-card-normal {
+  border-color: var(--tms-accent);
+}
+
+.tms-card-grid-top {
+  position: relative;
+  padding: 1.15rem 1.35rem 1rem;
+  border-bottom: 1px solid var(--tms-border);
+  background-image: linear-gradient(
+      var(--tms-grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, var(--tms-grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tms-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.tms-card-icon {
+  color: var(--tms-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tms-card-name {
+  margin: 0;
+  font-family: var(--font-outfit);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+
+.tms-card-role {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tms-muted);
+}
+
+.tms-card-body {
+  flex: 1;
+  padding: 1rem 1.35rem 1.15rem;
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(
+      var(--tms-grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, var(--tms-grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tms-card-quote {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--tms-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ASCII / Code Matrix Layer */
+.tms-card-ascii {
+  z-index: 1;
+  background: var(--tms-surface);
+  border: 1px dashed rgba(var(--brand-accent-rgb), 0.45);
+  clip-path: inset(0 calc(100% - var(--clip-left, 0%)) 0 0);
+}
+
+.tms-ascii-content {
+  margin: 0;
+  padding: 0.75rem;
+  width: 100%;
+  height: 100%;
+  color: var(--tms-ascii);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10.5px;
+  line-height: 12.5px;
+  overflow: hidden;
+  white-space: pre;
+  animation: tms-glitch 0.14s infinite linear alternate-reverse;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.55) 70%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.55) 70%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
+
+@keyframes tms-glitch {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.tms-scan-effect {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--brand-accent-rgb), 0.35),
+    transparent
+  );
+  animation: tms-scan-flash 0.55s ease-out;
+  pointer-events: none;
+  z-index: 6;
+}
+
+@keyframes tms-scan-flash {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 679px) {
+  .tms-card-wrapper {
+    width: 310px;
+    height: 250px;
+  }
 }

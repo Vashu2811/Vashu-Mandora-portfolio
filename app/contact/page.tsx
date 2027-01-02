@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useState } from "react";
 import dynamic from "next/dynamic";
@@ -19,9 +19,15 @@ import { ContactHoneypot, ContactSubmitLabel, ContactToast } from "@/components/
 import { CONTACT_LIMITS } from "@/lib/contact";
 import { useContactForm } from "@/hooks/use-contact-form";
 import type { SocialProfile } from "@/components/ui/social-preview-dock";
+import { hasVisibleTestimonials } from "@/lib/testimonials-data";
 
-const Testimonials = dynamic(
-  () => import("@/components/ui/testimonials-columns-1"),
+// const Testimonials = dynamic(
+//   () => import("@/components/testimonials/TestimonialsSection"),
+//   { ssr: false }
+// );
+
+const TestimonialsScanner = dynamic(
+  () => import("@/components/testimonials/TestimonialsScannerSection"),
   { ssr: false }
 );
 
@@ -250,8 +256,11 @@ export default function ContactPage() {
               </ContactEntranceSide>
               </ContactEntrance>
             </div>
-            <div className="mt-9">
+            {/* <div className="mt-9">
               <Testimonials />
+            </div> */}
+            <div className="mt-9">
+              <TestimonialsScanner />
             </div>
           </section>
         </main>
@@ -435,8 +444,14 @@ export default function ContactPage() {
               </div>
               </ContactEntrance>
             </div>
-              <div className="mt-[8rem] mb-[4rem] mx-[10rem] border-2 border-t-black/5 dark:border-white/5"></div>
-              <Testimonials />
+              {/* {hasVisibleTestimonials && (
+                <div className="mt-[8rem] mb-[4rem] mx-[10rem] border-2 border-t-black/5 dark:border-white/5"></div>
+              )}
+              <Testimonials /> */}
+              {hasVisibleTestimonials && (
+                <div className="mt-[8rem] mb-[4rem] mx-[10rem] border-2 border-t-black/5 dark:border-white/5"></div>
+              )}
+              <TestimonialsScanner />
           </section>
         </main>
       )}
