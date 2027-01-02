@@ -2379,7 +2379,7 @@ button:disabled {
   z-index: 9999;
 }
 
-/* Scoped to AnimatedThemeToggler â€” the toggler sets the data-attribute and the variable only during a theme toggle. */
+/* Scoped to AnimatedThemeToggler — the toggler sets the data-attribute and the variable only during a theme toggle. */
 html[data-magicui-theme-vt="active"]::view-transition-group(root) {
   animation-duration: var(--magicui-theme-toggle-vt-duration);
 }
