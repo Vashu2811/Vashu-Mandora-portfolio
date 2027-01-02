@@ -162,6 +162,8 @@ function EcosystemCardItem({
   const revealOpacity = useTransform(progress, [start, end], [0, 1]);
   const revealScale = useTransform(progress, [start, end], [0.88, 1]);
 
+  const isBottomRow = parseFloat(node.desktopPos.top) >= 70;
+
   return (
     <div
       style={{
@@ -189,7 +191,9 @@ function EcosystemCardItem({
           isDimmed ? "opacity-45" : ""
         } ${
           isHovered
-            ? "bg-white/95 dark:bg-[#1d2022]/95 border-[var(--brand-accent)] shadow-[0_0_28px_rgba(var(--brand-accent-rgb),0.22)] scale-[1.03]"
+            ? `bg-white/95 dark:bg-[#1d2022]/95 border-[var(--brand-accent)] shadow-[0_0_28px_rgba(var(--brand-accent-rgb),0.22)] scale-[1.03] ${
+                isBottomRow ? "-translate-y-4" : ""
+              }`
             : "bg-white/80 dark:bg-[#181a1b]/85 border-black/10 dark:border-white/15 hover:border-[var(--brand-accent)]/60"
         }`}
       >
@@ -300,34 +304,37 @@ export default function EngineeringEcosystem() {
     <div className="relative w-full">
       {/* ==================== DESKTOP STICKY SCROLL ECOSYSTEM (>= 1024px) ==================== */}
       <div ref={desktopTrackRef} className="hidden lg:block relative h-[230vh]">
-        <div className="sticky top-20 w-full max-w-[1280px] mx-auto aspect-[1200/820] max-h-[82vh] rounded-3xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-[#181a1b]/90 backdrop-blur-xl overflow-hidden shadow-xl dark:shadow-2xl">
-          {/* Subtle Perspective Grid Backdrop */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none opacity-45 dark:opacity-35"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(var(--brand-accent-rgb), 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(var(--brand-accent-rgb), 0.12) 1px, transparent 1px)",
-              backgroundSize: "48px 48px",
-              maskImage:
-                "radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%)",
-            }}
-          />
-
-          {/* Ambient Gold Core Glow */}
-          <motion.div
-            aria-hidden="true"
-            style={{ opacity: prefersReducedMotion ? 1 : chipOpacity }}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full pointer-events-none"
-          >
+        <div className="sticky top-20 w-full max-w-[1280px] mx-auto aspect-[1200/820] max-h-[82vh] rounded-3xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-[#181a1b]/90 backdrop-blur-xl overflow-visible shadow-xl dark:shadow-2xl">
+          {/* Clipped Background Wrapper for Grid & Glow */}
+          <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+            {/* Subtle Perspective Grid Backdrop */}
             <div
-              className="w-full h-full rounded-full"
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none opacity-45 dark:opacity-35"
               style={{
-                background:
-                  "radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.2) 0%, rgba(var(--brand-accent-rgb), 0.04) 50%, transparent 75%)",
+                backgroundImage:
+                  "linear-gradient(to right, rgba(var(--brand-accent-rgb), 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(var(--brand-accent-rgb), 0.12) 1px, transparent 1px)",
+                backgroundSize: "48px 48px",
+                maskImage:
+                  "radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%)",
               }}
             />
-          </motion.div>
+
+            {/* Ambient Gold Core Glow */}
+            <motion.div
+              aria-hidden="true"
+              style={{ opacity: prefersReducedMotion ? 1 : chipOpacity }}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full pointer-events-none"
+            >
+              <div
+                className="w-full h-full rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(var(--brand-accent-rgb), 0.2) 0%, rgba(var(--brand-accent-rgb), 0.04) 50%, transparent 75%)",
+                }}
+              />
+            </motion.div>
+          </div>
 
           {/* SVG Circuit Board Pathways + Travelling Energy Particles */}
           <svg
